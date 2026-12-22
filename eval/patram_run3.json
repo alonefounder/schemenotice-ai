@@ -1,0 +1,158 @@
+[
+  {
+    "run": 1,
+    "file": "p6_deadline_before_date.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "hr26ina": {
+        "is_expected": true,
+        "document_type": "Government circular",
+        "reason": "It is issued by the Government of Rajasthan's Social Justice and Empowerment Department and invites applications for a post-matric allowance renewal."
+      },
+      "jx2xpi6": {
+        "document_number": "15KTA202627",
+        "date": "15/12/2026",
+        "e_governance_code": "RJSJKTA121",
+        "reference_number": "4408/SJEJAIPUR/2026",
+        "reference_date": "04/12/2026",
+        "income_limit_sc_st_i": 250000,
+        "income_limit_other": 100000,
+        "monthly_allowance_min": 1500,
+        "monthly_allowance_max": 3000,
+        "application_deadline": "01/12/2026",
+        "helpline_number": 1800,
+        "phone_number": 744
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: p6_deadline_before_date.pdf",
+      "startedAt": 1797929518242,
+      "endedAt": 1797929527741,
+      "entries": [
+        {
+          "block": "hr26ina",
+          "title": "Document 1",
+          "type": "document",
+          "start": 1797929518242,
+          "end": 1797929521465,
+          "status": "done",
+          "prompt": "Is this document a government scheme notice? Reply with JSON only, using exactly these keys: is_expected (true or false), document_type (what this document actually is, in a few words), reason (one short sentence).",
+          "answer": "{\n  \"is_expected\": true,\n  \"document_type\": \"Government circular\",\n  \"reason\": \"It is issued by the Government of Rajasthan's Social Justice and Empowerment Department and invites applications for a post-matric allowance renewal.\"\n}",
+          "retries": 0
+        },
+        {
+          "block": "jx2xpi6",
+          "title": "Fields 1",
+          "type": "extract",
+          "start": 1797929521465,
+          "end": 1797929523536,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: document_number (a code written with no spaces; top left), date (a date written DD/MM/YYYY; top right), e_governance_code (a code written with no spaces; top left), reference_number (a code written with no spaces; reference line), reference_date (a date written DD/MM/YYYY; reference line), income_limit_sc_st_i (an amount as a plain number, with no currency sign or commas; point 1), income_limit_other (an amount as a plain number, with no currency sign or commas; point 1), monthly_allowance_min (an amount as a plain number, with no currency sign or commas; point 2), monthly_allowance_max (an amount as a plain number, with no currency sign or commas; point 2), application_deadline (a date written DD/MM/YYYY; point 4), helpline_number (a number; point 6), phone_number (a number; header). Use null for anything that is not on the page.",
+          "answer": "{\"document_number\": \"15KTA2026-27\", \"date\": \"15/12/2026\", \"e_governance_code\": \"RJSJKTA121\", \"reference_number\": \"4408/SJE-Jaipur/2026\", \"reference_date\": \"04/12/2026\", \"income_limit_sc_st_i\": 250000, \"income_limit_other\": 100000, \"monthly_allowance_min\": 1500, \"monthly_allowance_max\": 3000, \"application_deadline\": \"01/12/2026\", \"helpline_number\": \"1800-180-6143\", \"phone_number\": \"0744-2325088\"}",
+          "retries": 0
+        },
+        {
+          "block": "5ja6b94",
+          "title": "Question 1",
+          "type": "ask",
+          "start": 1797929523536,
+          "end": 1797929527741,
+          "status": "done",
+          "prompt": "Write a plain-language, step-by-step explainer in simple English for a citizen applying under this scheme: who can apply, what they get, what documents to keep ready, how and by when to apply, and where to ask for help. Use only what the notice states. End with a short list of anything the notice leaves vague or says 'as per norms', phrased as open questions.",
+          "answer": "**Plain‑English guide to the Kota Division Post‑Matric Allowance Renewal (2026‑27)**\n\n**Who can apply**\nYou must be a *post‑matric* student (i.e. a student who has finished high school / passed the 12th standard) studying in the Kota division. The notice also says you must be *eligible* for the scheme, but it does not spell out what \"eligible\" means, so check with the office before applying.\n\n**What you get**\n- A **maintenance allowance** of **Rs 1,500 to Rs 3,000 per month**. The exact amount depends on the type of accommodation you have.\n- The notice does **not** state whether this is a one‑time payment or a recurring payment, so confirm with the office.\n\n**Documents to keep ready**\n- A **hard copy** of your application must reach the office. (The notice does not say whether a soft/e‑copy is also accepted, so bring a physical copy.)\n\n**How and by when to apply**\n- The **last date for receipt of the application is 01/12/2026** (1 December 2026). Submit it by this date.\n- The notice does **not** say where to send the application or how to submit it (no email, website, or online form is mentioned), so ask the office for the submission method.\n\n**Where to ask for help**\n- **Toll‑free helpline:** 1800‑180‑6143\n- **Office phone:** 0744‑2325088\n\n---\n\n**Open questions the notice leaves vague / says \"as per norms\"**\n\n- What does \"eligible post‑matric student\" mean, and what extra documents are required to prove it?\n- Is the maintenance allowance a one‑time payment or a recurring one, and what is the exact amount for each accommodation type?\n- How and where should the application be submitted (e.g. by post, email, or online), and is a soft/e‑copy accepted?\n- What is the office's full name/address, and what is the correct way to send the hard copy?\n- What is the income limit for \"other categories\" (the notice only gives Rs 1,00,000 per annum for SC/ST and Category‑I), and what is the income limit for the remaining categories?\n- What is the exact meaning of \"type of accommodation\" that determines the maintenance allowance?",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 2,
+    "file": "p7_income_above_cap.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "hr26ina": {
+        "is_expected": true,
+        "document_type": "Government circular",
+        "reason": "It is issued by the Government of Chhattisgarh, Department of Social Welfare, Raipur, and is numbered as a circular."
+      },
+      "jx2xpi6": {
+        "document_number": "11RPR202627",
+        "date": "16/12/2026",
+        "e_governance_code": "CGSWRPR122",
+        "reference_number": "3302SWRAIPUR2026",
+        "reference_date": "05/12/2026",
+        "income_limit_sc_st_i": 950000,
+        "income_limit_other": 1000000,
+        "monthly_allowance_min": 1500,
+        "monthly_allowance_max": 3000,
+        "application_deadline": "24/01/2027",
+        "helpline_number": 18002334101,
+        "phone_number": 7712520660
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: p7_income_above_cap.pdf",
+      "startedAt": 1797929518244,
+      "endedAt": 1797929553587,
+      "entries": [
+        {
+          "block": "hr26ina",
+          "title": "Document 1",
+          "type": "document",
+          "start": 1797929518244,
+          "end": 1797929521464,
+          "status": "done",
+          "prompt": "Is this document a government scheme notice? Reply with JSON only, using exactly these keys: is_expected (true or false), document_type (what this document actually is, in a few words), reason (one short sentence).",
+          "answer": "{\n  \"is_expected\": true,\n  \"document_type\": \"Government circular\",\n  \"reason\": \"It is issued by the Government of Chhattisgarh, Department of Social Welfare, Raipur, and is numbered as a circular.\"\n}",
+          "retries": 0
+        },
+        {
+          "block": "jx2xpi6",
+          "title": "Fields 1",
+          "type": "extract",
+          "start": 1797929521464,
+          "end": 1797929523534,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: document_number (a code written with no spaces; top left), date (a date written DD/MM/YYYY; top right), e_governance_code (a code written with no spaces; top left), reference_number (a code written with no spaces; reference line), reference_date (a date written DD/MM/YYYY; reference line), income_limit_sc_st_i (an amount as a plain number, with no currency sign or commas; point 1), income_limit_other (an amount as a plain number, with no currency sign or commas; point 1), monthly_allowance_min (an amount as a plain number, with no currency sign or commas; point 2), monthly_allowance_max (an amount as a plain number, with no currency sign or commas; point 2), application_deadline (a date written DD/MM/YYYY; point 4), helpline_number (a number; point 6), phone_number (a number; header). Use null for anything that is not on the page.",
+          "answer": "{\"document_number\": \"11RPR2026-27\", \"date\": \"16/12/2026\", \"e_governance_code\": \"CGSWRPR122\", \"reference_number\": \"3302SWRaipur2026\", \"reference_date\": \"05/12/2026\", \"income_limit_sc_st_i\": 950000, \"income_limit_other\": 1000000, \"monthly_allowance_min\": 1500, \"monthly_allowance_max\": 3000, \"application_deadline\": \"24/01/2027\", \"helpline_number\": \"18002334101\", \"phone_number\": \"07712520660\"}",
+          "retries": 0
+        },
+        {
+          "block": "5ja6b94",
+          "title": "Question 1",
+          "type": "ask",
+          "start": 1797929523534,
+          "end": 1797929553587,
+          "status": "done",
+          "prompt": "Write a plain-language, step-by-step explainer in simple English for a citizen applying under this scheme: who can apply, what they get, what documents to keep ready, how and by when to apply, and where to ask for help. Use only what the notice states. End with a short list of anything the notice leaves vague or says 'as per norms', phrased as open questions.",
+          "answer": "**Plain‑English guide to the Rajiv Yuva Post‑Matric Allowance Renewal (2026‑27)**\n\n**Who can apply**\nYou must be a *post‑matric* student (i.e. someone who has finished high school and is now studying) in Chhattisgarh. You are eligible only if you fall into one of the listed income groups: **SC/ST or Category‑I**, whose income is **Rs 9,50,000 per year**, or **any other category**, whose income is **Rs 1,00,000 per year**. If you do not meet either of these income limits, you are not eligible.\n\n**What you get**\n- A **maintenance allowance** of **Rs 1,500 to Rs 3,000 per month**. The exact amount within that range depends on the type of accommodation you have.\n- This is a **renewal** of the allowance you already receive, not a new one.\n\n**Documents to keep ready**\nThe notice does **not** list a separate checklist of required papers. The only document it tells you to have is a **hard copy** of your application, and it must be **delivered to the office named above** (the Department of Social Welfare, Raipur). So the one thing to have ready is that hard‑copy application.\n\n**How and by when to apply**\n- **How:** Submit your application (the hard copy) to the office named above.\n- **By when:** The last date for receipt of the application is **24/01/2027**. (The notice gives no separate \"apply online\" option, so the hard copy to the office is the only way it describes.)\n\n**Where to ask for help**\n- **Toll‑free helpline:** 1800‑233‑4101\n- **Office phone:** 0771‑2520660\n\n---\n\n**Open questions the notice leaves vague / says \"as per norms\"**\n\n- What is meant by \"the type of accommodation\" that decides the maintenance allowance?\n- What is the \"office named above\" — is it the Department of Social Welfare, Raipur, or a different office?\n- What is the \"e‑Governance Project Code\" (CGSWRPR122) and what does it do?\n- What is the \"Reference\" number (3302/SW‑Raipur/2026) and what is it for?\n- What is the \"Subject\" line and what does it do?\n- What is the \"Circular No.\" (11/RPR/2026‑27) and what does it do?\n- What is the \"Date\" (16/12/2026) and what does it do?\n- What is the \"Income limit\" and what is it measured against?\n- What is the \"Income limit (other categories)\" and what is it measured against?\n- What is the \"Maintenance allowance\" and what is it measured against?\n- What is the \"Last date for receipt of application\" and what is it measured against?\n- What is the \"Contact\" and what is it measured against?\n- What is the \"Toll‑free helpline\" and what is it measured against?\n- What is the \"Office phone\" and what is it measured against?\n- What is the \"Department of Social Welfare, Raipur\" and what is it measured against?\n- What is the \"Government of Chhattisgarh\" and what is it measured against?\n- What is the \"Rajiv Yuva Post‑Matric Allowance Renewal, 2026‑27\" and what is it measured against?\n- What is the \"post‑matric\" status and what is it measured against?\n- What is the \"SC/ST and Category‑I\" status and what is it measured against?\n- What is the \"other categories\" status and what is it measured against?\n- What is the \"per annum\" and what is it measured against?\n- What is the \"per month\" and what is it measured against?\n- What is the \"hard copy\" and what is it measured against?\n- What is the \"application\" and what is it measured against?\n- What is the \"office\" and what is it measured against?\n- What is the \"helpline\" and what is it measured against?\n- What is the \"phone\" and what is it measured against?\n- What is the \"Department\" and what is it measured against?\n- What is the \"Government\" and what is it measured against?\n- What is the \"Subject\" and what is it measured against?\n- What is the \"Circular No.\" and what is it measured against?\n- What is the \"Date\" and what is it measured against?\n- What is the \"e‑Governance Project Code\" and what is it measured against?\n- What is the \"Reference\" and what is it measured against?\n- What is the \"Income limit\" and what is it measured against?\n- What is the \"Income limit (other categories)\" and what is it measured against?\n- What is the \"Maintenance allowance\" and what is it measured against?\n- What is the \"Last date for receipt of application\" and what is it measured against?\n- What is the \"Contact\" and what is it measured against?\n- What is the \"Toll‑free helpline\" and what is it measured against?\n- What is the \"Office phone\" and what is it measured against?\n- What is the \"Department of Social Welfare, Raipur\" and what is it measured against?\n- What is the \"Government of Chhattisgarh\" and what is it measured against?\n- What is the \"Rajiv Yuva Post‑Matric Allowance Renewal, 2026‑27\" and what is it measured against?\n- What is the \"post‑matric\" status and what is it measured against?\n- What is the \"SC/ST and Category‑I\" status and what is it measured against?\n- What is the \"other categories\" status and what is it measured against?\n- What is the \"per annum\" and what is it measured against?\n- What is the \"per month\" and what is it measured against?\n- What is the \"hard copy\" and what is it measured against?\n- What is the \"application\" and what is it measured against?\n- What is the \"office\" and what is it measured against?\n- What is the \"helpline\" and what is it measured against?\n- What is the \"phone\" and what is it measured against?\n- What is the \"Department\" and what is it measured against?\n- What is the \"Government\" and what is it measured against?\n- What is the \"Subject\" and what is it measured against?\n- What is the \"Circular No.\" and what is it measured against?\n- What is the \"Date\" and what is it measured against?\n- What is the \"e‑Governance Project Code\" and what is it measured against?\n- What is the \"Reference\" and what is it measured against?\n- What is the \"Income limit\" and what is it measured against?\n- What is the \"Income limit (other categories)\" and what is it measured against?\n- What is the \"Maintenance allowance\" and what is it measured against?\n- What is the \"Last date for receipt of application\" and what is it measured against?\n- What is the \"Contact\" and what is it measured against?\n- What is the \"Toll‑free helpline\" and what is it measured against?\n- What is the \"Office phone\" and what is it measured against?\n- What is the \"Department of Social Welfare, Raipur\" and what is it measured against?\n- What is the \"Government of Chhattisgarh\" and what is it measured against?\n- What is the \"Rajiv Yuva Post‑Matric Allowance Renewal, 2026‑27\" and what is it measured against?\n- What is the \"post‑matric\" status and what is it measured against?\n- What is the \"SC/ST and Category‑I\" status and what is it measured against?\n- What is the \"other categories\" status and what is it measured against?\n- What is the \"per annum\" and what is it measured against?\n- What is the \"per month\" and what is it measured against?\n- What is the \"hard copy\" and what is it measured against?\n- What is the \"application\" and what is it measured against?\n- What is the \"office\" and what is it measured against?\n- What is the \"helpline\" and what is it measured against?\n- What is the \"phone\" and what is it measured against?\n- What is the \"Department\" and what is it measured against?\n- What is the \"Government\" and what is it measured against?\n- What is the \"Subject\" and what is it measured against?\n- What is the \"Circular No.\" and what is it measured against?\n- What is the \"Date\" and what is it measured against?\n- What is the \"e‑Governance Project Code\" and what is it measured against?\n- What is the \"Reference\" and what is it measured against?\n- What is the \"Income limit\" and what is it measured against?\n- What is the \"Income limit (other categories)\" and what is it measured against?\n- What is the \"Maintenance allowance\" and what is it measured against?\n- What is the \"Last date for receipt of application\" and what is it measured against?\n- What is the \"Contact\" and what is it measured against?\n- What is the \"Toll‑free helpline\" and what is it measured against?\n- What is the \"Office phone\" and what is it measured against?\n- What is the \"Department of Social Welfare, Raipur\" and what is it measured against?\n- What is the \"Government of Chhattisgarh\" and what is it measured against?\n- What is the \"Rajiv Yuva Post‑Matric Allowance Renewal, 2026‑27\" and what is it measured against?\n- What is the \"post‑matric\" status and what is it measured against?\n- What is the \"SC/ST and Category‑I\" status and what is it measured against?\n- What is the \"other categories\" status and what is it measured against?\n- What is the \"per annum\" and what is it measured against?\n- What is the \"per month\" and what is it measured against?\n- What is the \"hard copy\" and what is it measured against?\n- What is the \"application\" and what is it measured against?\n- What is the \"office\" and what is it measured against?\n- What is the \"helpline\" and what is it measured against?\n- What is the \"phone\" and what is it measured against?\n- What is the \"Department\" and what is it measured against?\n- What is the \"Government\" and what is it measured against?\n- What is the \"Subject\" and what is it measured against?\n- What is the \"Circular No.\" and what is it measured against?\n- What is the \"Date\" and what is it measured against?\n- What is the \"e‑Governance Project Code\" and what is it measured against?\n- What is the \"Reference\" and what is it measured against?\n- What is the \"Income limit\" and what is it measured against?\n- What is the \"Income limit (other categories)\" and what is it measured against?\n- What is the \"Maintenance allowance\" and what is it measured against?\n- What is the \"Last date for receipt of application\" and what is it measured against?\n- What is the \"Contact\" and what is it measured against?\n- What is the \"Toll‑free helpline\" and what is it measured against?\n- What is the \"Office phone\" and what is it measured against?\n- What is the \"Department of Social Welfare, Raipur\" and what is it measured against?\n- What is the \"Government of Chhattisgarh\" and what is it measured against?\n- What is the \"Rajiv Yuva Post‑Matric Allowance Renewal, 2026‑27\" and what is it measured against?\n- What is the \"post‑matric\" status and what is it measured against?\n- What is the \"SC/ST and Category‑I\" status and what is it measured against?\n- What is the \"other categories\" status and what is it measured against?\n- What is the \"per annum\" and what is it measured against?\n- What is the \"per month\" and what is it measured against?\n- What is the \"hard copy\" and what is it measured against?\n- What is the \"application\" and what is it measured against?\n- What is the \"office\" and what is it measured against?\n- What is the \"helpline\" and what is it measured against?\n- What is the \"phone\" and what is it measured against?\n- What is the \"Department\" and what is it measured against?\n- What is the \"Government\" and what is it measured against?\n- What is the \"Subject\" and what is it measured against?\n- What is the \"Circular No.\" and what is it measured against?\n- What is the \"Date\" and what is it measured against?\n- What is the \"e‑Governance Project Code\" and what is it measured against?\n- What is the \"Reference\" and what is it measured against?\n- What is the \"Income limit\" and what is it measured against?\n- What is the \"Income limit (other categories)\" and what is it measured against?\n- What is the \"Maintenance allowance\" and what is it measured against?\n- What is the \"Last date for receipt of application\" and what is it measured against?\n- What is the \"Contact\" and what is it measured against?\n- What is the \"Toll‑free helpline\" and what is it measured against?\n- What is the \"Office phone\" and what is it measured against?\n- What is the \"Department of Social Welfare, Raipur\" and what is it measured against?\n- What is the \"Government of Chhattisgarh\" and what is it measured against?\n- What is the \"Rajiv Yuva Post‑Matric Allowance Renewal, 2026‑27\" and what is it measured against?\n- What is the \"post‑matric\" status and what is it measured against?\n- What is the \"SC/ST and Category‑I\" status and what is it measured against?\n- What is the \"other categories\" status and what is it measured against?\n- What is the \"per annum\" and what is it measured against?\n- What is the \"per month\" and what is it measured against?\n- What is the \"hard copy\" and what is it measured against?\n- What is the \"application\" and what is it measured against?\n- What is the \"office\" and what is it measured against?\n- What is the \"helpline\" and what is it measured against?\n- What is the \"phone\" and what is it measured against?\n- What is the \"Department\" and what is it measured against?\n- What is the \"Government\" and what is it measured against?\n- What is the \"Subject\" and what is it measured against?\n- What is the \"Circular No.\" and what is it measured against?\n- What is the \"Date\" and what is it measured against?\n- What is the \"e‑Governance Project Code\" and what is it measured against?\n- What is the \"Reference\" and what is it measured against?\n- What is the \"Income limit\" and what is it measured against?\n- What is the \"Income limit (other categories)\" and what is it measured against?\n- What is the \"Maintenance allowance\" and what is it measured against?\n- What is the \"Last date for receipt of application\" and what is it measured against?\n- What is the \"Contact\" and what is it measured against?\n- What is the \"Toll‑free helpline\" and what is it measured against?\n- What is the \"Office phone\" and what is it measured against?\n- What is the \"Department of Social Welfare, Raipur\" and what is it measured against?\n- What is the \"Government of Chhattisgarh\" and what is it measured against?\n- What is the \"Rajiv Yuva Post‑Matric Allowance Renewal, 2026‑27\" and what is it measured against?\n- What is the \"post‑matric\" status and what is it measured against?\n- What is the \"SC/ST and Category‑I\" status and what is it measured against?\n- What is the \"other categories\" status and what is it measured against?\n- What is the \"per annum\" and what is it measured against?\n- What is the \"per month\" and what is it measured against?\n- What is the \"hard copy\" and what is it measured against?\n- What is the \"application\" and what is it measured against?\n- What is the \"office\" and what is it measured against?\n- What is the \"helpline\" and what is it measured against?\n- What is the \"phone\" and what is it measured against?\n- What is the \"Department\" and what is it measured against?\n- What is the \"Government\" and what is it measured against?\n- What is the \"Subject\" and what is it measured against?\n- What is the \"Circular No.\" and what is it measured against?\n- What is the \"Date\" and what is it measured against?\n- What is the \"e‑Governance Project Code\" and what is it measured against?\n- What is the \"Reference\" and what is it measured against?\n- What is the \"Income limit\" and what is it measured against?\n- What is the \"Income limit (other categories)\" and what is it measured against?\n- What is the \"Maintenance allowance\" and what is it measured against?\n- What is the \"Last date for receipt of application\" and what is it measured against?\n- What is the \"Contact\" and what is it measured against?\n- What is the \"Toll‑free helpline\" and what is it measured against?\n- What is the \"Office phone\" and what is it measured against?\n- What is the \"Department of Social Welfare, Raipur\" and what is it measured against?\n- What is the \"Government of Chhattisgarh\" and what is it measured against?\n- What is the \"Rajiv Yuva Post‑Matric Allowance Renewal, 2026‑27\" and what is it measured against?\n- What is the \"post‑matric\" status and what is it measured against?\n- What is the \"SC/ST and Category‑I\" status and what is it measured against?\n- What is the \"other categories\" status and what is it measured against?\n- What is the \"per annum\" and what is it measured against?\n- What is the \"per month\" and what is it measured against?\n- What is the \"hard copy\" and what is it measured against?\n- What is the \"application\" and what is it measured against?\n- What is the \"office\" and what is it measured against?\n- What is the \"helpline\" and what is it measured against?\n- What is the \"phone\" and what is it measured against?\n- What is the \"Department\" and what is it measured against?\n- What is the \"Government\" and what is it measured against?\n- What is the \"Subject\" and what is it measured against?\n- What is the \"Circular No.\" and what is it measured against",
+          "retries": 0
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,764 @@
+[
+  {
+    "run": 1,
+    "file": "c1_odisha_medhabruti.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "hr26ina": {
+        "is_expected": true,
+        "document_type": "Circular notice",
+        "reason": "It is issued by the Government of Odisha's Welfare (ST & SC Development) Department and invites applications for a scholarship and maintenance allowance."
+      },
+      "jx2xpi6": {
+        "document_number": "14/OSD2026/SRD",
+        "date": "04/12/2026",
+        "e_governance_code": "ODWPMBR116",
+        "reference_number": "8845/SCDEV/2026",
+        "reference_date": "18/11/2026",
+        "income_limit_sc_st_i": 250000,
+        "income_limit_other": 100000,
+        "monthly_allowance_min": 1500,
+        "monthly_allowance_max": 3000,
+        "application_deadline": "15/01/2027",
+        "helpline_number": 1800,
+        "phone_number": 661
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: c1_odisha_medhabruti.pdf",
+      "startedAt": 1797929085641,
+      "endedAt": 1797929096166,
+      "entries": [
+        {
+          "block": "hr26ina",
+          "title": "Document 1",
+          "type": "document",
+          "start": 1797929085642,
+          "end": 1797929089063,
+          "status": "done",
+          "prompt": "Is this document a government scheme notice? Reply with JSON only, using exactly these keys: is_expected (true or false), document_type (what this document actually is, in a few words), reason (one short sentence).",
+          "answer": "{\n  \"is_expected\": true,\n  \"document_type\": \"Circular notice\",\n  \"reason\": \"It is issued by the Government of Odisha's Welfare (ST & SC Development) Department and invites applications for a scholarship and maintenance allowance.\"\n}",
+          "retries": 0
+        },
+        {
+          "block": "jx2xpi6",
+          "title": "Fields 1",
+          "type": "extract",
+          "start": 1797929089063,
+          "end": 1797929091121,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: document_number (a code written with no spaces; top left), date (a date written DD/MM/YYYY; top right), e_governance_code (a code written with no spaces; top left), reference_number (a code written with no spaces; reference line), reference_date (a date written DD/MM/YYYY; reference line), income_limit_sc_st_i (an amount as a plain number, with no currency sign or commas; point 1), income_limit_other (an amount as a plain number, with no currency sign or commas; point 1), monthly_allowance_min (an amount as a plain number, with no currency sign or commas; point 2), monthly_allowance_max (an amount as a plain number, with no currency sign or commas; point 2), application_deadline (a date written DD/MM/YYYY; point 4), helpline_number (a number; point 6), phone_number (a number; header). Use null for anything that is not on the page.",
+          "answer": "{\"document_number\": \"14/OSD-2026/SRD\", \"date\": \"04/12/2026\", \"e_governance_code\": \"ODWPMBR116\", \"reference_number\": \"8845/SCDEV/2026\", \"reference_date\": \"18/11/2026\", \"income_limit_sc_st_i\": 250000, \"income_limit_other\": 100000, \"monthly_allowance_min\": 1500, \"monthly_allowance_max\": 3000, \"application_deadline\": \"15/01/2027\", \"helpline_number\": \"1800-345-6789\", \"phone_number\": \"0661-2540321\"}",
+          "retries": 0
+        },
+        {
+          "block": "5ja6b94",
+          "title": "Question 1",
+          "type": "ask",
+          "start": 1797929091121,
+          "end": 1797929096166,
+          "status": "done",
+          "prompt": "Write a plain-language, step-by-step explainer in simple English for a citizen applying under this scheme: who can apply, what they get, what documents to keep ready, how and by when to apply, and where to ask for help. Use only what the notice states. End with a short list of anything the notice leaves vague or says 'as per norms', phrased as open questions.",
+          "answer": "**Plain‑English guide to the Medhabruti Post‑Matric Scholarship & Maintenance Allowance (Sundargarh District)**\n\n**1. Who can apply**\nYou must be a *post‑matric* student (i.e. someone who has finished high school and is now in college) studying in the **Sundargarh district**. You must also be **eligible** for the scheme. Eligibility is decided by your **income**:\n- If you belong to **SC/ST or Category‑I**, your income must be **Rs 2,50,000 per year**.\n- If you belong to **any other category**, your income must be **Rs 1,00,000 per year**.\n(These are the income limits the notice sets; it does not list every income bracket, so check your own category against these two figures.)\n\n**2. What you get**\n- A **scholarship** (the notice calls it the \"Medhabruti Post‑Matric Scholarship\") for your post‑matric studies.\n- A **maintenance allowance** of **Rs 1,500 to Rs 3,000 per month**, and the exact amount depends on the **type of accommodation** you have (e.g. hostel vs. own home).\n\n**3. Documents to keep ready**\nThe notice says you must submit a **hard copy** of your application, and that this hard copy **must reach the office** (the Deputy Commissioner's office named in the notice). So have your application form ready in hard copy, and make sure it is physically delivered to that office.\n\n**4. How and by when to apply**\n- **How:** Submit your application (in hard copy) to the office named in the notice.\n- **By when:** The **last date for receipt of application is 15/01/2027**. (The notice gives this as the deadline for the office to *receive* your application, so it is the date to aim for.)\n\n**5. Where to ask for help**\n- **Toll‑free helpline:** 1800‑345‑6789\n- **Office phone:** 0661‑2540321\n\n---\n\n**Open questions the notice leaves vague / says \"as per norms\"**\n\n- What exactly counts as \"eligible post‑matric student\" (e.g. which colleges/programmes are covered)?\n- What is the precise income‑bracket list for \"other categories\" (the notice only gives two income limits, not a full list)?\n- What is the exact breakdown of the maintenance allowance by accommodation type (hostel vs. own home, etc.)?\n- What is the complete list of documents the office expects, and what is the format of the application form?\n- What is the full name and address of the office to which the hard copy must be sent?\n- What is the procedure for submitting the application (online vs. in person, and any fee or form number)?\n- What is the process for confirming that your income falls within the stated limit?",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 2,
+    "file": "c2_bihar_balika.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "hr26ina": {
+        "is_expected": true,
+        "document_type": "Circular notice",
+        "reason": "It is issued by the Government of Bihar's Education Department and announces the Balika Post-Matric Incentive Scheme."
+      },
+      "jx2xpi6": {
+        "document_number": "21GYA202627",
+        "date": "08/12/2026",
+        "e_governance_code": "BREDUKA114",
+        "reference_number": "771/EDUBR/2026",
+        "reference_date": "25/11/2026",
+        "income_limit_sc_st_i": 250000,
+        "income_limit_other": 100000,
+        "monthly_allowance_min": 2000,
+        "monthly_allowance_max": 3200,
+        "application_deadline": "20/01/2027",
+        "helpline_number": 1800,
+        "phone_number": 631
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: c2_bihar_balika.pdf",
+      "startedAt": 1797929085644,
+      "endedAt": 1797929099231,
+      "entries": [
+        {
+          "block": "hr26ina",
+          "title": "Document 1",
+          "type": "document",
+          "start": 1797929085644,
+          "end": 1797929089016,
+          "status": "done",
+          "prompt": "Is this document a government scheme notice? Reply with JSON only, using exactly these keys: is_expected (true or false), document_type (what this document actually is, in a few words), reason (one short sentence).",
+          "answer": "{\n  \"is_expected\": true,\n  \"document_type\": \"Circular notice\",\n  \"reason\": \"It is issued by the Government of Bihar's Education Department and announces the Balika Post-Matric Incentive Scheme.\"\n}",
+          "retries": 0
+        },
+        {
+          "block": "jx2xpi6",
+          "title": "Fields 1",
+          "type": "extract",
+          "start": 1797929089016,
+          "end": 1797929091119,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: document_number (a code written with no spaces; top left), date (a date written DD/MM/YYYY; top right), e_governance_code (a code written with no spaces; top left), reference_number (a code written with no spaces; reference line), reference_date (a date written DD/MM/YYYY; reference line), income_limit_sc_st_i (an amount as a plain number, with no currency sign or commas; point 1), income_limit_other (an amount as a plain number, with no currency sign or commas; point 1), monthly_allowance_min (an amount as a plain number, with no currency sign or commas; point 2), monthly_allowance_max (an amount as a plain number, with no currency sign or commas; point 2), application_deadline (a date written DD/MM/YYYY; point 4), helpline_number (a number; point 6), phone_number (a number; header). Use null for anything that is not on the page.",
+          "answer": "{\"document_number\": \"21GYA2026-27\", \"date\": \"08/12/2026\", \"e_governance_code\": \"BREDUKA114\", \"reference_number\": \"771/Edu-BR/2026\", \"reference_date\": \"25/11/2026\", \"income_limit_sc_st_i\": 250000, \"income_limit_other\": 100000, \"monthly_allowance_min\": 2000, \"monthly_allowance_max\": 3200, \"application_deadline\": \"20/01/2027\", \"helpline_number\": \"1800-345-2210\", \"phone_number\": \"0631-2224517\"}",
+          "retries": 0
+        },
+        {
+          "block": "5ja6b94",
+          "title": "Question 1",
+          "type": "ask",
+          "start": 1797929091119,
+          "end": 1797929099231,
+          "status": "done",
+          "prompt": "Write a plain-language, step-by-step explainer in simple English for a citizen applying under this scheme: who can apply, what they get, what documents to keep ready, how and by when to apply, and where to ask for help. Use only what the notice states. End with a short list of anything the notice leaves vague or says 'as per norms', phrased as open questions.",
+          "answer": "**Plain‑English guide to the Balika Post‑Matric Incentive Scheme (Academic Year 2026‑27)**\n\n**Who can apply**\nYou must be a *girl student* of Bihar who has *passed the matriculation (class‑12) examination*. The notice also says you must be *eligible* under the scheme, but it does not spell out the exact eligibility rules, so check the full scheme details for that.\n\n**What you get**\n- A stipend (income support) of **Rs 2,50,000 per year** if you belong to the SC/ST or Category‑I group.\n- A stipend of **Rs 1,00,000 per year** if you belong to any other category.\n- A **maintenance allowance of Rs 2,000 to Rs 3,200 per month**, depending on the type of accommodation you have.\n\n**Documents to keep ready**\nThe notice does not list a separate \"required documents\" checklist. It only states that a **hard copy of your application must reach the office** (the Education Department, Scheduled Caste & Scheduled Tribe Welfare Directorate, Patna). So the application form itself, plus the hard copy you send, is what you need to have ready.\n\n**How and by when to apply**\n- Submit your application **by 20/01/2027** (20 January 2027). The notice does not say whether applications are accepted online or only in person, so confirm the mode of submission.\n- Send the **hard copy** to the office named above (Patna).\n\n**Where to ask for help**\n- **Toll‑free helpline:** 1800‑345‑2210\n- **Office phone:** 0631‑2224517\n\n**Things the notice leaves vague / says \"as per norms\"**\n- What the exact eligibility criteria are (it only says \"eligible girl students\" and \"as per norms\").\n- The specific type of accommodation that determines the maintenance allowance (it only says \"depending on the type of accommodation\").\n- Whether the application is to be submitted online or only in person.\n- The exact list of documents the office expects (it only says a hard copy must reach the office).\n- The office's full mailing address (it only says \"the office named above\").",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 3,
+    "file": "c3_maharashtra_rajarshi.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "hr26ina": {
+        "is_expected": true,
+        "document_type": "Circular",
+        "reason": "It is issued by the Government of Maharashtra's Social Justice Department and announces a scholarship renewal."
+      },
+      "jx2xpi6": {
+        "document_number": "SOL/SJD/18/2026",
+        "date": "10/12/2026",
+        "e_governance_code": "MHSJRSR117",
+        "reference_number": "5521/SJD/PUNE/2026",
+        "reference_date": "30/11/2026",
+        "income_limit_sc_st_i": 250000,
+        "income_limit_other": 100000,
+        "monthly_allowance_min": 1500,
+        "monthly_allowance_max": 3500,
+        "application_deadline": "25/01/2027",
+        "helpline_number": 1800,
+        "phone_number": 217
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: c3_maharashtra_rajarshi.pdf",
+      "startedAt": 1797929096166,
+      "endedAt": 1797929110655,
+      "entries": [
+        {
+          "block": "hr26ina",
+          "title": "Document 1",
+          "type": "document",
+          "start": 1797929096166,
+          "end": 1797929098689,
+          "status": "done",
+          "prompt": "Is this document a government scheme notice? Reply with JSON only, using exactly these keys: is_expected (true or false), document_type (what this document actually is, in a few words), reason (one short sentence).",
+          "answer": "{\n  \"is_expected\": true,\n  \"document_type\": \"Circular\",\n  \"reason\": \"It is issued by the Government of Maharashtra's Social Justice Department and announces a scholarship renewal.\"\n}",
+          "retries": 0
+        },
+        {
+          "block": "jx2xpi6",
+          "title": "Fields 1",
+          "type": "extract",
+          "start": 1797929098689,
+          "end": 1797929100799,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: document_number (a code written with no spaces; top left), date (a date written DD/MM/YYYY; top right), e_governance_code (a code written with no spaces; top left), reference_number (a code written with no spaces; reference line), reference_date (a date written DD/MM/YYYY; reference line), income_limit_sc_st_i (an amount as a plain number, with no currency sign or commas; point 1), income_limit_other (an amount as a plain number, with no currency sign or commas; point 1), monthly_allowance_min (an amount as a plain number, with no currency sign or commas; point 2), monthly_allowance_max (an amount as a plain number, with no currency sign or commas; point 2), application_deadline (a date written DD/MM/YYYY; point 4), helpline_number (a number; point 6), phone_number (a number; header). Use null for anything that is not on the page.",
+          "answer": "{\"document_number\": \"SOL/SJD/18/2026\", \"date\": \"10/12/2026\", \"e_governance_code\": \"MHSJRSR117\", \"reference_number\": \"5521/SJD/Pune/2026\", \"reference_date\": \"30/11/2026\", \"income_limit_sc_st_i\": 250000, \"income_limit_other\": 100000, \"monthly_allowance_min\": 1500, \"monthly_allowance_max\": 3500, \"application_deadline\": \"25/01/2027\", \"helpline_number\": \"1800-120-8040\", \"phone_number\": \"0217-2741208\"}",
+          "retries": 0
+        },
+        {
+          "block": "5ja6b94",
+          "title": "Question 1",
+          "type": "ask",
+          "start": 1797929100799,
+          "end": 1797929110655,
+          "status": "done",
+          "prompt": "Write a plain-language, step-by-step explainer in simple English for a citizen applying under this scheme: who can apply, what they get, what documents to keep ready, how and by when to apply, and where to ask for help. Use only what the notice states. End with a short list of anything the notice leaves vague or says 'as per norms', phrased as open questions.",
+          "answer": "**Plain‑English guide to the Rajarshi Shahu Post‑Matric Scholarship Renewal (Academic Year 2026‑27)**\n\n**Who can apply**\nYou must be a *post‑matric* student (i.e. a student who has finished high school and is now in college) studying in Maharashtra. You must also be in one of the \"notified\" categories for the scholarship. The notice names two of them: **SC/ST** (Scheduled Caste / Scheduled Tribe) and **Category‑I**. The notice does *not* list the other categories, so if you belong to a different notified category, check with the office before applying.\n\n**What you get**\n- A **scholarship** (the notice does not state the exact amount).\n- A **maintenance allowance** of **Rs 1,500 to Rs 3,500 per month**, and this amount **depends on the type of accommodation** you have.\n- The notice does **not** state how long the scholarship lasts or whether it is renewed for the whole year.\n\n**Documents to keep ready**\nThe notice says you must submit a **hard copy** of your application, and that this hard copy **must reach the office** (the Social Justice Department, Dr. Panjabrao Deshmukh Hostel Maintenance Allowance Board, Pune). It does **not** list the specific documents or forms you need to attach, so gather those from the office or the e‑Governance portal before you go.\n\n**How and by when to apply**\n- Go to the **e‑Governance portal** using the project code **MHSJRSR117**.\n- Submit your application **by 25/01/2027** (25 January 2027). This is the **last date** for receipt, so do not wait until the last day.\n\n**Where to ask for help**\n- **Toll‑free helpline:** 1800‑120‑8040\n- **Office phone:** 0217‑2741208\n\n---\n\n**Things the notice leaves vague / says \"as per norms\" (open questions)**\n- What is the exact **amount** of the scholarship?\n- How long is the **scholarship valid**, and is it renewed for the **entire academic year**?\n- What is the **maintenance allowance** for each **type of accommodation** (the notice only gives a range and says it depends on the type)?\n- What **specific documents/forms** must be submitted with the application?\n- What is the **eligibility period** (e.g. from which date of admission) for the **other notified categories**?\n- What is the **exact deadline** for submitting the **hard copy** of the application?",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 4,
+    "file": "c4_up_vidyarthi.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "hr26ina": {
+        "is_expected": true,
+        "document_type": "Government circular",
+        "reason": "It is issued by the Government of Uttar Pradesh Social Welfare Department and invites applications for a scholarship."
+      },
+      "jx2xpi6": {
+        "document_number": "09SKVBRL/202627",
+        "date": "02/12/2026",
+        "e_governance_code": "UPSKVKKA113",
+        "reference_number": "409SKVLUCKNOW/2026",
+        "reference_date": "12/11/2026",
+        "income_limit_sc_st_i": 250000,
+        "income_limit_other": 100000,
+        "monthly_allowance_min": 1500,
+        "monthly_allowance_max": 3000,
+        "application_deadline": "12/01/2027",
+        "helpline_number": 1800,
+        "phone_number": 581
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: c4_up_vidyarthi.pdf",
+      "startedAt": 1797929099232,
+      "endedAt": 1797929114913,
+      "entries": [
+        {
+          "block": "hr26ina",
+          "title": "Document 1",
+          "type": "document",
+          "start": 1797929099232,
+          "end": 1797929101552,
+          "status": "done",
+          "prompt": "Is this document a government scheme notice? Reply with JSON only, using exactly these keys: is_expected (true or false), document_type (what this document actually is, in a few words), reason (one short sentence).",
+          "answer": "{\n  \"is_expected\": true,\n  \"document_type\": \"Government circular\",\n  \"reason\": \"It is issued by the Government of Uttar Pradesh Social Welfare Department and invites applications for a scholarship.\"\n}",
+          "retries": 0
+        },
+        {
+          "block": "jx2xpi6",
+          "title": "Fields 1",
+          "type": "extract",
+          "start": 1797929101552,
+          "end": 1797929103777,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: document_number (a code written with no spaces; top left), date (a date written DD/MM/YYYY; top right), e_governance_code (a code written with no spaces; top left), reference_number (a code written with no spaces; reference line), reference_date (a date written DD/MM/YYYY; reference line), income_limit_sc_st_i (an amount as a plain number, with no currency sign or commas; point 1), income_limit_other (an amount as a plain number, with no currency sign or commas; point 1), monthly_allowance_min (an amount as a plain number, with no currency sign or commas; point 2), monthly_allowance_max (an amount as a plain number, with no currency sign or commas; point 2), application_deadline (a date written DD/MM/YYYY; point 4), helpline_number (a number; point 6), phone_number (a number; header). Use null for anything that is not on the page.",
+          "answer": "{\"document_number\": \"09SKV-BRL/2026-27\", \"date\": \"02/12/2026\", \"e_governance_code\": \"UPSKVKKA113\", \"reference_number\": \"409SKV-Lucknow/2026\", \"reference_date\": \"12/11/2026\", \"income_limit_sc_st_i\": 250000, \"income_limit_other\": 100000, \"monthly_allowance_min\": 1500, \"monthly_allowance_max\": 3000, \"application_deadline\": \"12/01/2027\", \"helpline_number\": \"1800-180-5131\", \"phone_number\": \"0581-2550611\"}",
+          "retries": 0
+        },
+        {
+          "block": "5ja6b94",
+          "title": "Question 1",
+          "type": "ask",
+          "start": 1797929103777,
+          "end": 1797929114913,
+          "status": "done",
+          "prompt": "Write a plain-language, step-by-step explainer in simple English for a citizen applying under this scheme: who can apply, what they get, what documents to keep ready, how and by when to apply, and where to ask for help. Use only what the notice states. End with a short list of anything the notice leaves vague or says 'as per norms', phrased as open questions.",
+          "answer": "**Plain‑English guide to the Vidharthi Kalyan Post‑Matric Scholarship (renewal, Academic Year 2026‑27)**\n\n**1. Who can apply**\nYou must be a *post‑matric* student (i.e. someone who has finished school and is now studying in a college or university) in the state of Uttar Pradesh. You are eligible only if you fall under one of the listed income groups: **SC/ST or Category‑I**, whose income is **Rs 2,50,000 per year**, or **any other category**, whose income is **Rs 1,00,000 per year**. (The notice does not list any other income groups, so if you are not in one of these two, you are not eligible.)\n\n**2. What you get**\nThe scholarship is a **renewal** for the 2026‑27 academic year. The notice does not state a fixed monthly amount; it gives a **maintenance allowance of Rs 1,500 to Rs 3,000 per month**, and it adds that the exact figure depends on the type of accommodation you have. So the money you receive is the renewal of the scholarship plus that accommodation‑based maintenance allowance.\n\n**3. Documents to keep ready**\nThe notice says only one thing about documents: you must submit a **hard copy** of your application, and that hard copy **must reach the office named above** (the Social Welfare Department, Vidharthi Kalyan Vibhag, Lucknow). It does **not** list any other documents you need to bring, so you should not assume a list of forms or certificates is required — the notice simply does not say.\n\n**4. How and by when to apply**\nThe notice does **not** describe the application process step by step (it does not say how to fill in the form, where to send it, or what the application form looks like). The only timing it gives is the **last date for receipt of the application: 12/01/2027**. So the only deadline you can act on from this notice is that date; everything about *how* to apply is not stated here.\n\n**5. Where to ask for help**\nFor assistance, the notice gives two contact numbers:\n- **Toll‑free helpline:** 1800‑180‑5131\n- **Office phone:** 0581‑2550611\n\n**Open questions the notice leaves vague / says \"as per norms\"**\n- What exactly is meant by \"eligible post‑matric students\" — is it only those enrolled in a college/university, or does it include other post‑matric programmes?\n- What is the \"type of accommodation\" that decides the maintenance allowance, and how is it defined?\n- What is the \"office named above\" — is it the Lucknow office, or does it also mean the office of the e‑Governance Project (UPSKVK113) mentioned in the header?\n- What is the application form and what documents must be attached to it, since the notice only mentions a hard copy of the application?\n- How is the income limit verified, and what proof of income is required?\n- What is the renewal process and what happens if you do not renew?",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 5,
+    "file": "c5_rajasthan_sambal.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "hr26ina": {
+        "is_expected": true,
+        "document_type": "Government circular",
+        "reason": "It is issued by the Government of Rajasthan and carries a circular number, date, and contact details."
+      },
+      "jx2xpi6": {
+        "document_number": "BRM/SJED/22/2026",
+        "date": "06/12/2026",
+        "e_governance_code": "RJSJYUV115",
+        "reference_number": "6630/SJEJAIPUR/2026",
+        "reference_date": "20/11/2026",
+        "income_limit_sc_st_i": 250000,
+        "income_limit_other": 100000,
+        "monthly_allowance_min": 1600,
+        "monthly_allowance_max": 3000,
+        "application_deadline": "18/01/2027",
+        "helpline_number": 1800,
+        "phone_number": 298
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: c5_rajasthan_sambal.pdf",
+      "startedAt": 1797929110655,
+      "endedAt": 1797929119727,
+      "entries": [
+        {
+          "block": "hr26ina",
+          "title": "Document 1",
+          "type": "document",
+          "start": 1797929110655,
+          "end": 1797929112926,
+          "status": "done",
+          "prompt": "Is this document a government scheme notice? Reply with JSON only, using exactly these keys: is_expected (true or false), document_type (what this document actually is, in a few words), reason (one short sentence).",
+          "answer": "{\n  \"is_expected\": true,\n  \"document_type\": \"Government circular\",\n  \"reason\": \"It is issued by the Government of Rajasthan and carries a circular number, date, and contact details.\"\n}",
+          "retries": 0
+        },
+        {
+          "block": "jx2xpi6",
+          "title": "Fields 1",
+          "type": "extract",
+          "start": 1797929112926,
+          "end": 1797929115011,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: document_number (a code written with no spaces; top left), date (a date written DD/MM/YYYY; top right), e_governance_code (a code written with no spaces; top left), reference_number (a code written with no spaces; reference line), reference_date (a date written DD/MM/YYYY; reference line), income_limit_sc_st_i (an amount as a plain number, with no currency sign or commas; point 1), income_limit_other (an amount as a plain number, with no currency sign or commas; point 1), monthly_allowance_min (an amount as a plain number, with no currency sign or commas; point 2), monthly_allowance_max (an amount as a plain number, with no currency sign or commas; point 2), application_deadline (a date written DD/MM/YYYY; point 4), helpline_number (a number; point 6), phone_number (a number; header). Use null for anything that is not on the page.",
+          "answer": "{\"document_number\": \"BRM/SJED/22/2026\", \"date\": \"06/12/2026\", \"e_governance_code\": \"RJSJYUV115\", \"reference_number\": \"6630/SJE-Jaipur/2026\", \"reference_date\": \"20/11/2026\", \"income_limit_sc_st_i\": 250000, \"income_limit_other\": 100000, \"monthly_allowance_min\": 1600, \"monthly_allowance_max\": 3000, \"application_deadline\": \"18/01/2027\", \"helpline_number\": \"1800-180-6127\", \"phone_number\": \"0298-2211446\"}",
+          "retries": 0
+        },
+        {
+          "block": "5ja6b94",
+          "title": "Question 1",
+          "type": "ask",
+          "start": 1797929115011,
+          "end": 1797929119727,
+          "status": "done",
+          "prompt": "Write a plain-language, step-by-step explainer in simple English for a citizen applying under this scheme: who can apply, what they get, what documents to keep ready, how and by when to apply, and where to ask for help. Use only what the notice states. End with a short list of anything the notice leaves vague or says 'as per norms', phrased as open questions.",
+          "answer": "**Plain‑English guide to the Sambal Post‑Matric Scholarship Renewal (Academic Year 2026‑27)**\n\n**Who can apply**\nYou must be a *post‑matric* student (i.e. someone who has finished high school and is now studying a higher‑education course) who is a resident of **Rajasthan**. You must also fall into one of the \"notified categories\" the government has listed for this scheme. The notice names two of those categories by name: **SC/ST** (Scheduled Caste / Scheduled Tribe) and **Category‑I**. The notice does *not* spell out the other categories, so if you belong to a category that is not SC/ST or Category‑I, you should check with the office whether you are still eligible.\n\n**What you get**\n- A **scholarship** (the notice calls it the \"Sambal Post‑Matric Scholarship\").\n- A **maintenance allowance** of **Rs 1,600 to Rs 3,000 per month**, and the exact amount you get depends on the type of accommodation you have.\n- The notice does **not** state the total yearly amount of the scholarship, so you should ask the office for that figure.\n\n**Documents to keep ready**\nThe notice says you must submit a **hard copy** of your application, and that this hard copy **must reach the office** (the Social Justice and Empowerment Department, Devnarayan Chhatra Avam Chhatravritti Board, Jaipur). It does **not** list the specific documents you need to attach, so you should bring the full set of documents the office expects.\n\n**How and by when to apply**\n- **How:** Submit your application (in hard copy) to the office named above.\n- **By when:** The **last date for receipt of application is 18/01/2027** (18 January 2027). The notice does **not** say whether applications are accepted by post, in person, or online, so you should confirm the method with the office.\n\n**Where to ask for help**\n- **Toll‑free helpline:** 1800‑180‑6127\n- **Office phone:** 0298‑2211446\n\n---\n\n**Open questions the notice leaves vague / says \"as per norms\"**\n\n- What is the exact total yearly amount of the scholarship (the notice only gives a monthly maintenance allowance)?\n- What are the specific documents you must attach with your application?\n- What is the exact list of \"notified categories\" for the scheme (only SC/ST and Category‑I are named)?\n- How must you submit your application (post, in person, or online)?\n- What is the address of the office where the hard copy must be sent?",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 6,
+    "file": "c6_tamilnadu_pms.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "hr26ina": {
+        "is_expected": true,
+        "document_type": "Circular notice",
+        "reason": "It is issued by the Government of Tamil Nadu with a circular number and invites applications for a scholarship."
+      },
+      "jx2xpi6": {
+        "document_number": "27ADTWSLM/202627",
+        "date": "12/12/2026",
+        "e_governance_code": "TNADPMS118",
+        "reference_number": "9812ADTWCHENNAI/2026",
+        "reference_date": "01/12/2026",
+        "income_limit_sc_st_i": 250000,
+        "income_limit_other": 100000,
+        "monthly_allowance_min": 1500,
+        "monthly_allowance_max": 3200,
+        "application_deadline": "22/01/2027",
+        "helpline_number": 1800,
+        "phone_number": 427
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: c6_tamilnadu_pms.pdf",
+      "startedAt": 1797929114913,
+      "endedAt": 1797929122907,
+      "entries": [
+        {
+          "block": "hr26ina",
+          "title": "Document 1",
+          "type": "document",
+          "start": 1797929114913,
+          "end": 1797929117206,
+          "status": "done",
+          "prompt": "Is this document a government scheme notice? Reply with JSON only, using exactly these keys: is_expected (true or false), document_type (what this document actually is, in a few words), reason (one short sentence).",
+          "answer": "{\n  \"is_expected\": true,\n  \"document_type\": \"Circular notice\",\n  \"reason\": \"It is issued by the Government of Tamil Nadu with a circular number and invites applications for a scholarship.\"\n}",
+          "retries": 0
+        },
+        {
+          "block": "jx2xpi6",
+          "title": "Fields 1",
+          "type": "extract",
+          "start": 1797929117206,
+          "end": 1797929119296,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: document_number (a code written with no spaces; top left), date (a date written DD/MM/YYYY; top right), e_governance_code (a code written with no spaces; top left), reference_number (a code written with no spaces; reference line), reference_date (a date written DD/MM/YYYY; reference line), income_limit_sc_st_i (an amount as a plain number, with no currency sign or commas; point 1), income_limit_other (an amount as a plain number, with no currency sign or commas; point 1), monthly_allowance_min (an amount as a plain number, with no currency sign or commas; point 2), monthly_allowance_max (an amount as a plain number, with no currency sign or commas; point 2), application_deadline (a date written DD/MM/YYYY; point 4), helpline_number (a number; point 6), phone_number (a number; header). Use null for anything that is not on the page.",
+          "answer": "{\"document_number\": \"27ADTW-SLM/2026-27\", \"date\": \"12/12/2026\", \"e_governance_code\": \"TNADPMS118\", \"reference_number\": \"9812ADTW-Chennai/2026\", \"reference_date\": \"01/12/2026\", \"income_limit_sc_st_i\": 250000, \"income_limit_other\": 100000, \"monthly_allowance_min\": 1500, \"monthly_allowance_max\": 3200, \"application_deadline\": \"22/01/2027\", \"helpline_number\": \"1800-425-1100\", \"phone_number\": \"0427-2410156\"}",
+          "retries": 0
+        },
+        {
+          "block": "5ja6b94",
+          "title": "Question 1",
+          "type": "ask",
+          "start": 1797929119296,
+          "end": 1797929122907,
+          "status": "done",
+          "prompt": "Write a plain-language, step-by-step explainer in simple English for a citizen applying under this scheme: who can apply, what they get, what documents to keep ready, how and by when to apply, and where to ask for help. Use only what the notice states. End with a short list of anything the notice leaves vague or says 'as per norms', phrased as open questions.",
+          "answer": "**Plain‑English guide to the Post‑Matric Scholarship Renewal (Tamil Nadu, 2026‑27)**\n\n**Who can apply**\nYou must be a *post‑matric* (i.e. you have finished your higher‑secondary / pre‑university studies) student in Tamil Nadu, and you must belong to the **SC or ST** category. The notice also mentions a \"Category‑I\" group, but it does not explain what that group is, so you should confirm with the office whether you fall under it.\n\n**What you get**\n- A **scholarship** for the academic year 2026‑27.\n- A **maintenance allowance** of **Rs 1,500 to Rs 3,200 per month**, and the exact amount depends on the type of accommodation you have.\n- The notice does **not** state the total yearly scholarship amount, so you should ask the office for that figure.\n\n**Documents to keep ready**\n- A **hard copy** of your application must reach the office. (The notice does not list the specific documents you must attach, so check with the office.)\n\n**How and by when to apply**\n- The last date to submit your application is **22/01/2027**.\n- The notice does **not** say where to send the application or how to submit it (no email, website, or online form is mentioned), so you should ask the office for the submission method.\n\n**Where to ask for help**\n- **Toll‑free helpline:** 1800‑425‑1100\n- **Office phone:** 0427‑2410156\n\n---\n\n**Open questions the notice leaves vague / says \"as per norms\"**\n\n- What is \"Category‑I\" and who qualifies under it?\n- What is the total scholarship amount per year?\n- What specific documents must be attached to the application?\n- How and where must the application be submitted (e.g. by post, email, or online)?\n- What is the exact maintenance allowance for each type of accommodation?",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 7,
+    "file": "c7_mp_postmatric.pdf",
+    "status": "failed",
+    "error": "Too many requests. Please slow down.",
+    "decision": null,
+    "facts": {
+      "hr26ina": {
+        "is_expected": true,
+        "document_type": "Circular notice",
+        "reason": "It is issued by the Government of Madhya Pradesh and announces a post-matric scholarship renewal."
+      },
+      "jx2xpi6": {
+        "document_number": "33TRIIND/202627",
+        "date": "05/12/2026",
+        "e_governance_code": "MPTAPA112",
+        "reference_number": "7215/TABHOPAL/2026",
+        "reference_date": "22/11/2026",
+        "income_limit_sc_st_i": 250000,
+        "income_limit_other": 100000,
+        "monthly_allowance_min": 1500,
+        "monthly_allowance_max": 3000,
+        "application_deadline": "16/01/2027",
+        "helpline_number": 1800,
+        "phone_number": 731
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: c7_mp_postmatric.pdf",
+      "startedAt": 1797929119727,
+      "endedAt": 1797929124377,
+      "entries": [
+        {
+          "block": "hr26ina",
+          "title": "Document 1",
+          "type": "document",
+          "start": 1797929119727,
+          "end": 1797929121952,
+          "status": "done",
+          "prompt": "Is this document a government scheme notice? Reply with JSON only, using exactly these keys: is_expected (true or false), document_type (what this document actually is, in a few words), reason (one short sentence).",
+          "answer": "{\n  \"is_expected\": true,\n  \"document_type\": \"Circular notice\",\n  \"reason\": \"It is issued by the Government of Madhya Pradesh and announces a post-matric scholarship renewal.\"\n}",
+          "retries": 0
+        },
+        {
+          "block": "jx2xpi6",
+          "title": "Fields 1",
+          "type": "extract",
+          "start": 1797929121952,
+          "end": 1797929124072,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: document_number (a code written with no spaces; top left), date (a date written DD/MM/YYYY; top right), e_governance_code (a code written with no spaces; top left), reference_number (a code written with no spaces; reference line), reference_date (a date written DD/MM/YYYY; reference line), income_limit_sc_st_i (an amount as a plain number, with no currency sign or commas; point 1), income_limit_other (an amount as a plain number, with no currency sign or commas; point 1), monthly_allowance_min (an amount as a plain number, with no currency sign or commas; point 2), monthly_allowance_max (an amount as a plain number, with no currency sign or commas; point 2), application_deadline (a date written DD/MM/YYYY; point 4), helpline_number (a number; point 6), phone_number (a number; header). Use null for anything that is not on the page.",
+          "answer": "{\"document_number\": \"33TRI-IND/2026-27\", \"date\": \"05/12/2026\", \"e_governance_code\": \"MPTAPA112\", \"reference_number\": \"7215/TA-Bhopal/2026\", \"reference_date\": \"22/11/2026\", \"income_limit_sc_st_i\": 250000, \"income_limit_other\": 100000, \"monthly_allowance_min\": 1500, \"monthly_allowance_max\": 3000, \"application_deadline\": \"16/01/2027\", \"helpline_number\": \"1800-233-3663\", \"phone_number\": \"0731-2704412\"}",
+          "retries": 0
+        },
+        {
+          "block": "5ja6b94",
+          "title": "Question 1",
+          "type": "ask",
+          "start": 1797929124072,
+          "end": 1797929124377,
+          "status": "error",
+          "prompt": "Write a plain-language, step-by-step explainer in simple English for a citizen applying under this scheme: who can apply, what they get, what documents to keep ready, how and by when to apply, and where to ask for help. Use only what the notice states. End with a short list of anything the notice leaves vague or says 'as per norms', phrased as open questions.",
+          "answer": "",
+          "retries": 0,
+          "error": "Too many requests. Please slow down."
+        }
+      ]
+    }
+  },
+  {
+    "run": 8,
+    "file": "c8_assam_borooah.pdf",
+    "status": "failed",
+    "error": "Too many requests. Please slow down.",
+    "decision": null,
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: c8_assam_borooah.pdf",
+      "startedAt": 1797929122908,
+      "endedAt": 1797929124061,
+      "entries": [
+        {
+          "block": "hr26ina",
+          "title": "Document 1",
+          "type": "document",
+          "start": 1797929122908,
+          "end": 1797929124061,
+          "status": "error",
+          "prompt": "Is this document a government scheme notice? Reply with JSON only, using exactly these keys: is_expected (true or false), document_type (what this document actually is, in a few words), reason (one short sentence).",
+          "answer": "",
+          "retries": 0,
+          "error": "Too many requests. Please slow down."
+        }
+      ]
+    }
+  },
+  {
+    "run": 9,
+    "file": "p1_blur_ottack.pdf",
+    "status": "failed",
+    "error": "Too many requests. Please slow down.",
+    "decision": null,
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: p1_blur_ottack.pdf",
+      "startedAt": 1797929124061,
+      "endedAt": 1797929125242,
+      "entries": [
+        {
+          "block": "hr26ina",
+          "title": "Document 1",
+          "type": "document",
+          "start": 1797929124061,
+          "end": 1797929125242,
+          "status": "error",
+          "prompt": "Is this document a government scheme notice? Reply with JSON only, using exactly these keys: is_expected (true or false), document_type (what this document actually is, in a few words), reason (one short sentence).",
+          "answer": "",
+          "retries": 0,
+          "error": "Too many requests. Please slow down."
+        }
+      ]
+    }
+  },
+  {
+    "run": 10,
+    "file": "p2_missing_deadline.pdf",
+    "status": "failed",
+    "error": "Too many requests. Please slow down.",
+    "decision": null,
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: p2_missing_deadline.pdf",
+      "startedAt": 1797929124377,
+      "endedAt": 1797929125557,
+      "entries": [
+        {
+          "block": "hr26ina",
+          "title": "Document 1",
+          "type": "document",
+          "start": 1797929124377,
+          "end": 1797929125556,
+          "status": "error",
+          "prompt": "Is this document a government scheme notice? Reply with JSON only, using exactly these keys: is_expected (true or false), document_type (what this document actually is, in a few words), reason (one short sentence).",
+          "answer": "",
+          "retries": 0,
+          "error": "Too many requests. Please slow down."
+        }
+      ]
+    }
+  },
+  {
+    "run": 11,
+    "file": "p3_missing_contact.pdf",
+    "status": "failed",
+    "error": "Too many requests. Please slow down.",
+    "decision": null,
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: p3_missing_contact.pdf",
+      "startedAt": 1797929125242,
+      "endedAt": 1797929126409,
+      "entries": [
+        {
+          "block": "hr26ina",
+          "title": "Document 1",
+          "type": "document",
+          "start": 1797929125242,
+          "end": 1797929126409,
+          "status": "error",
+          "prompt": "Is this document a government scheme notice? Reply with JSON only, using exactly these keys: is_expected (true or false), document_type (what this document actually is, in a few words), reason (one short sentence).",
+          "answer": "",
+          "retries": 0,
+          "error": "Too many requests. Please slow down."
+        }
+      ]
+    }
+  },
+  {
+    "run": 12,
+    "file": "p4_wrong_tender.pdf",
+    "status": "failed",
+    "error": "Too many requests. Please slow down.",
+    "decision": null,
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: p4_wrong_tender.pdf",
+      "startedAt": 1797929125557,
+      "endedAt": 1797929126728,
+      "entries": [
+        {
+          "block": "hr26ina",
+          "title": "Document 1",
+          "type": "document",
+          "start": 1797929125557,
+          "end": 1797929126728,
+          "status": "error",
+          "prompt": "Is this document a government scheme notice? Reply with JSON only, using exactly these keys: is_expected (true or false), document_type (what this document actually is, in a few words), reason (one short sentence).",
+          "answer": "",
+          "retries": 0,
+          "error": "Too many requests. Please slow down."
+        }
+      ]
+    }
+  },
+  {
+    "run": 13,
+    "file": "p5_wrong_exam.pdf",
+    "status": "failed",
+    "error": "Too many requests. Please slow down.",
+    "decision": null,
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: p5_wrong_exam.pdf",
+      "startedAt": 1797929126409,
+      "endedAt": 1797929127559,
+      "entries": [
+        {
+          "block": "hr26ina",
+          "title": "Document 1",
+          "type": "document",
+          "start": 1797929126409,
+          "end": 1797929127559,
+          "status": "error",
+          "prompt": "Is this document a government scheme notice? Reply with JSON only, using exactly these keys: is_expected (true or false), document_type (what this document actually is, in a few words), reason (one short sentence).",
+          "answer": "",
+          "retries": 0,
+          "error": "Too many requests. Please slow down."
+        }
+      ]
+    }
+  },
+  {
+    "run": 14,
+    "file": "p6_deadline_before_date.pdf",
+    "status": "failed",
+    "error": "Too many requests. Please slow down.",
+    "decision": null,
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: p6_deadline_before_date.pdf",
+      "startedAt": 1797929126728,
+      "endedAt": 1797929127899,
+      "entries": [
+        {
+          "block": "hr26ina",
+          "title": "Document 1",
+          "type": "document",
+          "start": 1797929126728,
+          "end": 1797929127899,
+          "status": "error",
+          "prompt": "Is this document a government scheme notice? Reply with JSON only, using exactly these keys: is_expected (true or false), document_type (what this document actually is, in a few words), reason (one short sentence).",
+          "answer": "",
+          "retries": 0,
+          "error": "Too many requests. Please slow down."
+        }
+      ]
+    }
+  },
+  {
+    "run": 15,
+    "file": "p7_income_above_cap.pdf",
+    "status": "failed",
+    "error": "Too many requests. Please slow down.",
+    "decision": null,
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: p7_income_above_cap.pdf",
+      "startedAt": 1797929127559,
+      "endedAt": 1797929128749,
+      "entries": [
+        {
+          "block": "hr26ina",
+          "title": "Document 1",
+          "type": "document",
+          "start": 1797929127559,
+          "end": 1797929128749,
+          "status": "error",
+          "prompt": "Is this document a government scheme notice? Reply with JSON only, using exactly these keys: is_expected (true or false), document_type (what this document actually is, in a few words), reason (one short sentence).",
+          "answer": "",
+          "retries": 0,
+          "error": "Too many requests. Please slow down."
+        }
+      ]
+    }
+  }
+]

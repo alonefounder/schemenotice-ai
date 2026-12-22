@@ -1,0 +1,576 @@
+[
+  {
+    "run": 1,
+    "file": "c7_mp_postmatric.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "hr26ina": {
+        "is_expected": true,
+        "document_type": "Circular notice",
+        "reason": "It is issued by the Government of Madhya Pradesh and announces a post-matric scholarship renewal."
+      },
+      "jx2xpi6": {
+        "document_number": "33TRIIND/202627",
+        "date": "05/12/2026",
+        "e_governance_code": "MPTAPA112",
+        "reference_number": "7215/TABHOPAL/2026",
+        "reference_date": "22/11/2026",
+        "income_limit_sc_st_i": 250000,
+        "income_limit_other": 100000,
+        "monthly_allowance_min": 1500,
+        "monthly_allowance_max": 3000,
+        "application_deadline": "16/01/2027",
+        "helpline_number": 1800,
+        "phone_number": 731
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: c7_mp_postmatric.pdf",
+      "startedAt": 1797929336381,
+      "endedAt": 1797929371947,
+      "entries": [
+        {
+          "block": "hr26ina",
+          "title": "Document 1",
+          "type": "document",
+          "start": 1797929336381,
+          "end": 1797929339725,
+          "status": "done",
+          "prompt": "Is this document a government scheme notice? Reply with JSON only, using exactly these keys: is_expected (true or false), document_type (what this document actually is, in a few words), reason (one short sentence).",
+          "answer": "{\n  \"is_expected\": true,\n  \"document_type\": \"Circular notice\",\n  \"reason\": \"It is issued by the Government of Madhya Pradesh and announces a post-matric scholarship renewal.\"\n}",
+          "retries": 0
+        },
+        {
+          "block": "jx2xpi6",
+          "title": "Fields 1",
+          "type": "extract",
+          "start": 1797929339725,
+          "end": 1797929341888,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: document_number (a code written with no spaces; top left), date (a date written DD/MM/YYYY; top right), e_governance_code (a code written with no spaces; top left), reference_number (a code written with no spaces; reference line), reference_date (a date written DD/MM/YYYY; reference line), income_limit_sc_st_i (an amount as a plain number, with no currency sign or commas; point 1), income_limit_other (an amount as a plain number, with no currency sign or commas; point 1), monthly_allowance_min (an amount as a plain number, with no currency sign or commas; point 2), monthly_allowance_max (an amount as a plain number, with no currency sign or commas; point 2), application_deadline (a date written DD/MM/YYYY; point 4), helpline_number (a number; point 6), phone_number (a number; header). Use null for anything that is not on the page.",
+          "answer": "{\"document_number\": \"33TRI-IND/2026-27\", \"date\": \"05/12/2026\", \"e_governance_code\": \"MPTAPA112\", \"reference_number\": \"7215/TA-Bhopal/2026\", \"reference_date\": \"22/11/2026\", \"income_limit_sc_st_i\": 250000, \"income_limit_other\": 100000, \"monthly_allowance_min\": 1500, \"monthly_allowance_max\": 3000, \"application_deadline\": \"16/01/2027\", \"helpline_number\": \"1800-233-3663\", \"phone_number\": \"0731-2704412\"}",
+          "retries": 0
+        },
+        {
+          "block": "5ja6b94",
+          "title": "Question 1",
+          "type": "ask",
+          "start": 1797929341888,
+          "end": 1797929371947,
+          "status": "done",
+          "prompt": "Write a plain-language, step-by-step explainer in simple English for a citizen applying under this scheme: who can apply, what they get, what documents to keep ready, how and by when to apply, and where to ask for help. Use only what the notice states. End with a short list of anything the notice leaves vague or says 'as per norms', phrased as open questions.",
+          "answer": "**Plain‑English guide to the Post‑Matric Scholarship Renewal (Academic Year 2026‑27)**\n\n**Who can apply**\nYou must be a *post‑matric* student (i.e. someone who has finished school and is now studying a higher‑secondary / pre‑university course) studying in **Madhya Pradesh**. You are eligible only if you fall into one of the listed income groups: **SC/ST or Category‑I** (income limit Rs 2,50,000 per year) or **any other category** (income limit Rs 1,00,000 per year).\n\n**What you get**\n- A **scholarship** for the academic year 2026‑27.\n- A **maintenance allowance** of **Rs 1,500 to Rs 3,000 per month**, depending on the type of accommodation you have.\n\n**Documents to keep ready**\nThe notice does **not** list a separate \"required documents\" checklist. The only document it tells you to have is a **hard copy** of your application, which must reach the office named above (the Tribal Affairs and Scheduled Caste Development Department, Bhopal). So the one thing to have ready is that hard copy of your application.\n\n**How and by when to apply**\n- **How:** Submit your application (the hard copy) to the office named above.\n- **By when:** The last date for receipt of the application is **16/01/2027**.\n\n**Where to ask for help**\n- Toll‑free helpline: **1800‑233‑3663**\n- Office phone: **0731‑2704412**\n\n---\n\n**Open questions the notice leaves vague / says \"as per norms\"**\n\n- What exactly counts as \"post‑matric\" (e.g. which courses/levels are covered)?\n- What is the precise definition of \"accommodation\" for the maintenance allowance?\n- What is the exact meaning of \"other categories\" (which groups are included)?\n- What is the \"office named above\" — is it the Bhopal office, or a different office?\n- What is the \"type of accommodation\" that determines the Rs 1,500–3,000 allowance?\n- What is the \"hard copy\" of the application — a printed form, a scanned file, or a physical document?\n- What is the \"application\" itself — a form, a fee, or both?\n- What is the \"last date for receipt\" — the last day to submit, or the last day to receive confirmation?\n- What is the \"Reference: 7215/TA‑Bhopal/2026, dated 22/11/2026\" — is it a separate form to fill in, or just a reference number?\n- What is the \"e‑Governance Project Code: MPTAPA112\" — is it a code to enter on the application, or just an identifier?\n- What is the \"Circular No. 33/TRI‑IND/2026‑27\" — is it a form number, a reference, or something else?\n- What is the \"Date: 05/12/2026\" — the date of this notice, or the date the application is due?\n- What is the \"Academic Year 2026‑27\" — the start and end dates of the course, or just the year label?\n- What is the \"Tribal Affairs and Scheduled Caste Development Department, Bhopal\" — the full address, or just the department name?\n- What is the \"Toll‑free helpline\" — a phone number to call, or a helpline with a specific purpose?\n- What is the \"Office phone\" — a landline to call, or a specific office line?\n- What is the \"Income limit (SC/ST and Category‑I)\" — the exact income ceiling, or a range?\n- What is the \"Income limit (other categories)\" — the exact income ceiling, or a range?\n- What is the \"Maintenance allowance\" — a fixed amount, or a range?\n- What is the \"type of accommodation\" — a list of options, or a description of what to provide?\n- What is the \"hard copy\" — a physical document, or a digital copy?\n- What is the \"application\" — a form, a fee, or both?\n- What is the \"last date for receipt\" — the last day to submit, or the last day to receive confirmation?\n- What is the \"Reference: 7215/TA‑Bhopal/2026, dated 22/11/2026\" — a separate form to fill in, or just a reference number?\n- What is the \"e‑Governance Project Code: MPTAPA112\" — a code to enter on the application, or just an identifier?\n- What is the \"Circular No. 33/TRI‑IND/2026‑27\" — a form number, a reference, or something else?\n- What is the \"Date: 05/12/2026\" — the date of this notice, or the date the application is due?\n- What is the \"Academic Year 2026‑27\" — the start and end dates of the course, or just the year label?\n- What is the \"Tribal Affairs and Scheduled Caste Development Department, Bhopal\" — the full address, or just the department name?\n- What is the \"Toll‑free helpline\" — a phone number to call, or a helpline with a specific purpose?\n- What is the \"Office phone\" — a landline to call, or a specific office line?\n- What is the \"Income limit (SC/ST and Category‑I)\" — the exact income ceiling, or a range?\n- What is the \"Income limit (other categories)\" — the exact income ceiling, or a range?\n- What is the \"Maintenance allowance\" — a fixed amount, or a range?\n- What is the \"type of accommodation\" — a list of options, or a description of what to provide?\n- What is the \"hard copy\" — a physical document, or a digital copy?\n- What is the \"application\" — a form, a fee, or both?\n- What is the \"last date for receipt\" — the last day to submit, or the last day to receive confirmation?\n- What is the \"Reference: 7215/TA‑Bhopal/2026, dated 22/11/2026\" — a separate form to fill in, or just a reference number?\n- What is the \"e‑Governance Project Code: MPTAPA112\" — a code to enter on the application, or just an identifier?\n- What is the \"Circular No. 33/TRI‑IND/2026‑27\" — a form number, a reference, or something else?\n- What is the \"Date: 05/12/2026\" — the date of this notice, or the date the application is due?\n- What is the \"Academic Year 2026‑27\" — the start and end dates of the course, or just the year label?\n- What is the \"Tribal Affairs and Scheduled Caste Development Department, Bhopal\" — the full address, or just the department name?\n- What is the \"Toll‑free helpline\" — a phone number to call, or a helpline with a specific purpose?\n- What is the \"Office phone\" — a landline to call, or a specific office line?\n- What is the \"Income limit (SC/ST and Category‑I)\" — the exact income ceiling, or a range?\n- What is the \"Income limit (other categories)\" — the exact income ceiling, or a range?\n- What is the \"Maintenance allowance\" — a fixed amount, or a range?\n- What is the \"type of accommodation\" — a list of options, or a description of what to provide?\n- What is the \"hard copy\" — a physical document, or a digital copy?\n- What is the \"application\" — a form, a fee, or both?\n- What is the \"last date for receipt\" — the last day to submit, or the last day to receive confirmation?\n- What is the \"Reference: 7215/TA‑Bhopal/2026, dated 22/11/2026\" — a separate form to fill in, or just a reference number?\n- What is the \"e‑Governance Project Code: MPTAPA112\" — a code to enter on the application, or just an identifier?\n- What is the \"Circular No. 33/TRI‑IND/2026‑27\" — a form number, a reference, or something else?\n- What is the \"Date: 05/12/2026\" — the date of this notice, or the date the application is due?\n- What is the \"Academic Year 2026‑27\" — the start and end dates of the course, or just the year label?\n- What is the \"Tribal Affairs and Scheduled Caste Development Department, Bhopal\" — the full address, or just the department name?\n- What is the \"Toll‑free helpline\" — a phone number to call, or a helpline with a specific purpose?\n- What is the \"Office phone\" — a landline to call, or a specific office line?\n- What is the \"Income limit (SC/ST and Category‑I)\" — the exact income ceiling, or a range?\n- What is the \"Income limit (other categories)\" — the exact income ceiling, or a range?\n- What is the \"Maintenance allowance\" — a fixed amount, or a range?\n- What is the \"type of accommodation\" — a list of options, or a description of what to provide?\n- What is the \"hard copy\" — a physical document, or a digital copy?\n- What is the \"application\" — a form, a fee, or both?\n- What is the \"last date for receipt\" — the last day to submit, or the last day to receive confirmation?\n- What is the \"Reference: 7215/TA‑Bhopal/2026, dated 22/11/2026\" — a separate form to fill in, or just a reference number?\n- What is the \"e‑Governance Project Code: MPTAPA112\" — a code to enter on the application, or just an identifier?\n- What is the \"Circular No. 33/TRI‑IND/2026‑27\" — a form number, a reference, or something else?\n- What is the \"Date: 05/12/2026\" — the date of this notice, or the date the application is due?\n- What is the \"Academic Year 2026‑27\" — the start and end dates of the course, or just the year label?\n- What is the \"Tribal Affairs and Scheduled Caste Development Department, Bhopal\" — the full address, or just the department name?\n- What is the \"Toll‑free helpline\" — a phone number to call, or a helpline with a specific purpose?\n- What is the \"Office phone\" — a landline to call, or a specific office line?\n- What is the \"Income limit (SC/ST and Category‑I)\" — the exact income ceiling, or a range?\n- What is the \"Income limit (other categories)\" — the exact income ceiling, or a range?\n- What is the \"Maintenance allowance\" — a fixed amount, or a range?\n- What is the \"type of accommodation\" — a list of options, or a description of what to provide?\n- What is the \"hard copy\" — a physical document, or a digital copy?\n- What is the \"application\" — a form, a fee, or both?\n- What is the \"last date for receipt\" — the last day to submit, or the last day to receive confirmation?\n- What is the \"Reference: 7215/TA‑Bhopal/2026, dated 22/11/2026\" — a separate form to fill in, or just a reference number?\n- What is the \"e‑Governance Project Code: MPTAPA112\" — a code to enter on the application, or just an identifier?\n- What is the \"Circular No. 33/TRI‑IND/2026‑27\" — a form number, a reference, or something else?\n- What is the \"Date: 05/12/2026\" — the date of this notice, or the date the application is due?\n- What is the \"Academic Year 2026‑27\" — the start and end dates of the course, or just the year label?\n- What is the \"Tribal Affairs and Scheduled Caste Development Department, Bhopal\" — the full address, or just the department name?\n- What is the \"Toll‑free helpline\" — a phone number to call, or a helpline with a specific purpose?\n- What is the \"Office phone\" — a landline to call, or a specific office line?\n- What is the \"Income limit (SC/ST and Category‑I)\" — the exact income ceiling, or a range?\n- What is the \"Income limit (other categories)\" — the exact income ceiling, or a range?\n- What is the \"Maintenance allowance\" — a fixed amount, or a range?\n- What is the \"type of accommodation\" — a list of options, or a description of what to provide?\n- What is the \"hard copy\" — a physical document, or a digital copy?\n- What is the \"application\" — a form, a fee, or both?\n- What is the \"last date for receipt\" — the last day to submit, or the last day to receive confirmation?\n- What is the \"Reference: 7215/TA‑Bhopal/2026, dated 22/11/2026\" — a separate form to fill in, or just a reference number?\n- What is the \"e‑Governance Project Code: MPTAPA112\" — a code to enter on the application, or just an identifier?\n- What is the \"Circular No. 33/TRI‑IND/2026‑27\" — a form number, a reference, or something else?\n- What is the \"Date: 05/12/2026\" — the date of this notice, or the date the application is due?\n- What is the \"Academic Year 2026‑27\" — the start and end dates of the course, or just the year label?\n- What is the \"Tribal Affairs and Scheduled Caste Development Department, Bhopal\" — the full address, or just the department name?\n- What is the \"Toll‑free helpline\" — a phone number to call, or a helpline with a specific purpose?\n- What is the \"Office phone\" — a landline to call, or a specific office line?\n- What is the \"Income limit (SC/ST and Category‑I)\" — the exact income ceiling, or a range?\n- What is the \"Income limit (other categories)\" — the exact income ceiling, or a range?\n- What is the \"Maintenance allowance\" — a fixed amount, or a range?\n- What is the \"type of accommodation\" — a list of options, or a description of what to provide?\n- What is the \"hard copy\" — a physical document, or a digital copy?\n- What is the \"application\" — a form, a fee, or both?\n- What is the \"last date for receipt\" — the last day to submit, or the last day to receive confirmation?\n- What is the \"Reference: 7215/TA‑Bhopal/2026, dated 22/11/2026\" — a separate form to fill in, or just a reference number?\n- What is the \"e‑Governance Project Code: MPTAPA112\" — a code to enter on the application, or just an identifier?\n- What is the \"Circular No. 33/TRI‑IND/2026‑27\" — a form number, a reference, or something else?\n- What is the \"Date: 05/12/2026\" — the date of this notice, or the date the application is due?\n- What is the \"Academic Year 2026‑27\" — the start and end dates of the course, or just the year label?\n- What is the \"Tribal Affairs and Scheduled Caste Development Department, Bhopal\" — the full address, or just the department name?\n- What is the \"Toll‑free helpline\" — a phone number to call, or a helpline with a specific purpose?\n- What is the \"Office phone\" — a landline to call, or a specific office line?\n- What is the \"Income limit (SC/ST and Category‑I)\" — the exact income ceiling, or a range?\n- What is the \"Income limit (other categories)\" — the exact income ceiling, or a range?\n- What is the \"Maintenance allowance\" — a fixed amount, or a range?\n- What is the \"type of accommodation\" — a list of options, or a description of what to provide?\n- What is the \"hard copy\" — a physical document, or a digital copy?\n- What is the \"application\" — a form, a fee, or both?\n- What is the \"last date for receipt\" — the last day to submit, or the last day to receive confirmation?\n- What is the \"Reference: 7215/TA‑Bhopal/2026, dated 22/11/2026\" — a separate form to fill in, or just a reference number?\n- What is the \"e‑Governance Project Code: MPTAPA112\" — a code to enter on the application, or just an identifier?\n- What is the \"Circular No. 33/TRI‑IND/2026‑27\" — a form number, a reference, or something else?\n- What is the \"Date: 05/12/2026\" — the date of this notice, or the date the application is due?\n- What is the \"Academic Year 2026‑27\" — the start and end dates of the course, or just the year label?\n- What is the \"Tribal Affairs and Scheduled Caste Development Department, Bhopal\" — the full address, or just the department name?\n- What is the \"Toll‑free helpline\" — a phone number to call, or a helpline with a specific purpose?\n- What is the \"Office phone\" — a landline to call, or a specific office line?\n- What is the \"Income limit (SC/ST and Category‑I)\" — the exact income ceiling, or a range?\n- What is the \"Income limit (other categories)\" — the exact income ceiling, or a range?\n- What is the \"Maintenance allowance\" — a fixed amount, or a range?\n- What is the \"type of accommodation\" — a list of options, or a description of what to provide?\n- What is the \"hard copy\" — a physical document, or a digital copy?\n- What is the \"application\" — a form, a fee, or both?\n- What is the \"last date for receipt\" — the last day to submit, or the last day to receive confirmation?\n- What is the \"Reference: 7215/TA‑Bhopal/2026, dated 22/11/",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 2,
+    "file": "c8_assam_borooah.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "hr26ina": {
+        "is_expected": true,
+        "document_type": "Government circular",
+        "reason": "It is issued by the Government of Assam Directorate of Higher Education and announces a scheme extension."
+      },
+      "jx2xpi6": {
+        "document_number": "12DCNHE202627",
+        "date": "09/12/2026",
+        "e_governance_code": "ASHETEC116",
+        "reference_number": "3390HEDISPUR2026",
+        "reference_date": "28/11/2026",
+        "income_limit_sc_st_i": 250000,
+        "income_limit_other": 100000,
+        "monthly_allowance_min": 1500,
+        "monthly_allowance_max": 3100,
+        "application_deadline": "14/01/2027",
+        "helpline_number": 18003453615,
+        "phone_number": 3672
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: c8_assam_borooah.pdf",
+      "startedAt": 1797929336383,
+      "endedAt": 1797929347627,
+      "entries": [
+        {
+          "block": "hr26ina",
+          "title": "Document 1",
+          "type": "document",
+          "start": 1797929336383,
+          "end": 1797929339723,
+          "status": "done",
+          "prompt": "Is this document a government scheme notice? Reply with JSON only, using exactly these keys: is_expected (true or false), document_type (what this document actually is, in a few words), reason (one short sentence).",
+          "answer": "{\n  \"is_expected\": true,\n  \"document_type\": \"Government circular\",\n  \"reason\": \"It is issued by the Government of Assam Directorate of Higher Education and announces a scheme extension.\"\n}",
+          "retries": 0
+        },
+        {
+          "block": "jx2xpi6",
+          "title": "Fields 1",
+          "type": "extract",
+          "start": 1797929339723,
+          "end": 1797929341795,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: document_number (a code written with no spaces; top left), date (a date written DD/MM/YYYY; top right), e_governance_code (a code written with no spaces; top left), reference_number (a code written with no spaces; reference line), reference_date (a date written DD/MM/YYYY; reference line), income_limit_sc_st_i (an amount as a plain number, with no currency sign or commas; point 1), income_limit_other (an amount as a plain number, with no currency sign or commas; point 1), monthly_allowance_min (an amount as a plain number, with no currency sign or commas; point 2), monthly_allowance_max (an amount as a plain number, with no currency sign or commas; point 2), application_deadline (a date written DD/MM/YYYY; point 4), helpline_number (a number; point 6), phone_number (a number; header). Use null for anything that is not on the page.",
+          "answer": "{\"document_number\": \"12DCNHE202627\", \"date\": \"09/12/2026\", \"e_governance_code\": \"ASHETEC116\", \"reference_number\": \"3390HE-Dispur2026\", \"reference_date\": \"28/11/2026\", \"income_limit_sc_st_i\": 250000, \"income_limit_other\": 100000, \"monthly_allowance_min\": 1500, \"monthly_allowance_max\": 3100, \"application_deadline\": \"14/01/2027\", \"helpline_number\": \"18003453615\", \"phone_number\": \"03672-254090\"}",
+          "retries": 0
+        },
+        {
+          "block": "5ja6b94",
+          "title": "Question 1",
+          "type": "ask",
+          "start": 1797929341795,
+          "end": 1797929347627,
+          "status": "done",
+          "prompt": "Write a plain-language, step-by-step explainer in simple English for a citizen applying under this scheme: who can apply, what they get, what documents to keep ready, how and by when to apply, and where to ask for help. Use only what the notice states. End with a short list of anything the notice leaves vague or says 'as per norms', phrased as open questions.",
+          "answer": "**Plain‑English guide to the Anundoram Borooh Award Scheme Extension (Academic Year 2026‑27)**\n\n**Who can apply**\nYou must be a *higher‑secondary* student (i.e. in the last two years of school, not a first‑year student) who is a resident of **Assam**. You are eligible only if your family's income falls within the limits set by the scheme. The notice gives two income limits:\n- **Rs 2,50,000 per year** if you belong to the **SC/ST** category or are **Category‑I**.\n- **Rs 1,00,000 per year** if you belong to any *other* category.\n(These are the only income figures the notice states.)\n\n**What you get**\nThe notice does not list the individual award amounts. It only tells you that the scheme is an **extension** of the existing award, and that you will receive a **maintenance allowance** of **Rs 1,500 to Rs 3,100 per month**, with the exact amount depending on the type of accommodation you have. So the \"what you get\" is: an extended award plus a monthly maintenance allowance (the exact allowance figure is not printed in this notice).\n\n**Documents to keep ready**\nThe notice does **not** give a list of required documents. The only document it mentions is that **a hard copy of your application must reach the office** (the Directorate of Higher Education, Dispur). So the one thing you must be prepared to send is a hard‑copy application; no other paperwork is specified in this notice.\n\n**How and by when to apply**\n- **How:** Submit your application (as a hard copy) to the office named above — the Directorate of Higher Education, Dispur.\n- **By when:** The **last date for receipt of application is 14/01/2027**. (The notice does not say whether applications are accepted before this date or only on it.)\n\n**Where to ask for help**\n- **Toll‑free helpline:** 1800‑345‑3615\n- **Office phone:** 03672‑254090\n\n---\n\n**Open questions the notice leaves vague / says \"as per norms\"**\n\n- What is the exact amount of the award (the extension) that you will receive?\n- What is the exact maintenance allowance you will get, and how is the Rs 1,500–Rs 3,100 range decided for your accommodation type?\n- What documents are required to apply, and what is the application form?\n- What is the procedure for submitting the application (online, in person, by post, etc.)?\n- What is the office's full address, and what is the name of the specific office to send the hard copy to?\n- What is the eligibility criterion for \"higher‑secondary\" (e.g. which classes/grades count)?\n- What is the meaning of \"Category‑I\" and how is it determined?\n- What is the meaning of \"other categories\" and how is it determined?\n- What is the meaning of \"per annum\" for the income limits?\n- What is the meaning of \"per month\" for the maintenance allowance?\n- What is the meaning of \"accommodation\" and how is the allowance calculated for different types of accommodation?\n- What is the meaning of \"eligible higher‑secondary students of Assam\" (e.g. citizenship/residency requirement)?\n- What is the meaning of \"as per norms\" in the maintenance allowance line?",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 3,
+    "file": "p1_blur_ottack.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "hr26ina": {
+        "is_expected": true,
+        "document_type": "Government circular",
+        "reason": "It is issued by the Government of Odisha's Office of the District Magistrate, Cuttack, under the WCD Department, and carries a circular number and reference code."
+      },
+      "jx2xpi6": {
+        "document_number": "44/OTK/202627",
+        "date": "03/12/2026",
+        "e_governance_code": "ODWCCUT119",
+        "reference_number": "6120/WCDCUTTACK/2026",
+        "reference_date": "15/11/2026",
+        "income_limit_sc_st_i": 250000,
+        "income_limit_other": 100000,
+        "monthly_allowance_min": 1500,
+        "monthly_allowance_max": 3000,
+        "application_deadline": "10/01/2027",
+        "helpline_number": 1800,
+        "phone_number": 671
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: p1_blur_ottack.pdf",
+      "startedAt": 1797929347627,
+      "endedAt": 1797929356234,
+      "entries": [
+        {
+          "block": "hr26ina",
+          "title": "Document 1",
+          "type": "document",
+          "start": 1797929347627,
+          "end": 1797929349851,
+          "status": "done",
+          "prompt": "Is this document a government scheme notice? Reply with JSON only, using exactly these keys: is_expected (true or false), document_type (what this document actually is, in a few words), reason (one short sentence).",
+          "answer": "{\n  \"is_expected\": true,\n  \"document_type\": \"Government circular\",\n  \"reason\": \"It is issued by the Government of Odisha's Office of the District Magistrate, Cuttack, under the WCD Department, and carries a circular number and reference code.\"\n}",
+          "retries": 0
+        },
+        {
+          "block": "jx2xpi6",
+          "title": "Fields 1",
+          "type": "extract",
+          "start": 1797929349851,
+          "end": 1797929351936,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: document_number (a code written with no spaces; top left), date (a date written DD/MM/YYYY; top right), e_governance_code (a code written with no spaces; top left), reference_number (a code written with no spaces; reference line), reference_date (a date written DD/MM/YYYY; reference line), income_limit_sc_st_i (an amount as a plain number, with no currency sign or commas; point 1), income_limit_other (an amount as a plain number, with no currency sign or commas; point 1), monthly_allowance_min (an amount as a plain number, with no currency sign or commas; point 2), monthly_allowance_max (an amount as a plain number, with no currency sign or commas; point 2), application_deadline (a date written DD/MM/YYYY; point 4), helpline_number (a number; point 6), phone_number (a number; header). Use null for anything that is not on the page.",
+          "answer": "{\"document_number\": \"44/OTK/2026-27\", \"date\": \"03/12/2026\", \"e_governance_code\": \"ODWCCUT119\", \"reference_number\": \"6120/WCD-Cuttack/2026\", \"reference_date\": \"15/11/2026\", \"income_limit_sc_st_i\": 250000, \"income_limit_other\": 100000, \"monthly_allowance_min\": 1500, \"monthly_allowance_max\": 3000, \"application_deadline\": \"10/01/2027\", \"helpline_number\": \"1800-345-6771\", \"phone_number\": \"0671-2341180\"}",
+          "retries": 0
+        },
+        {
+          "block": "5ja6b94",
+          "title": "Question 1",
+          "type": "ask",
+          "start": 1797929351936,
+          "end": 1797929356234,
+          "status": "done",
+          "prompt": "Write a plain-language, step-by-step explainer in simple English for a citizen applying under this scheme: who can apply, what they get, what documents to keep ready, how and by when to apply, and where to ask for help. Use only what the notice states. End with a short list of anything the notice leaves vague or says 'as per norms', phrased as open questions.",
+          "answer": "**Plain‑English guide to the scheme (Circular No. 44/OTK/2026‑27, Office of the District Magistrate, Cuttack, WCD Department)**\n\n**1. Who can apply**\nYou must be a *post‑matric* student (i.e. a student who has finished school and is now in college) studying in the **Cuttack district**. You are eligible only if your family's income falls within the limits given in the notice.\n\n**2. What you get**\nYou get a **maintenance allowance** for the 2026‑27 academic year. The amount you receive is **Rs 1,500 to Rs 3,000 per month**, and the exact figure depends on the **type of accommodation** you live in. (The notice does not list the specific accommodation types or their rates.)\n\n**3. What documents to keep ready**\nYou must submit an **application**. The notice states that **a hard copy of the application must reach the office** named above (the Office of the District Magistrate, Cuttack, WCD Department). So keep a physical copy of your application ready to hand in.\n\n**4. How and by when to apply**\n- **How:** Submit your application to the office above.\n- **By when:** The **last date for receipt of the application is 10/01/2027** (10 January 2027). Applications received after this date will not be accepted.\n\n**5. Where to ask for help**\n- **Toll‑free helpline:** 1800‑345‑6771\n- **Office phone:** 0671‑2341180\n\n---\n\n**Open questions the notice leaves vague / says \"as per norms\"**\n\n- What exactly counts as \"post‑matric\" (e.g. which classes/grades qualify)?\n- Which specific types of accommodation are covered, and what is the exact rate for each?\n- What is the exact income‑limit calculation (per‑family, per‑person, or per‑household), and how is it verified?\n- What is the minimum/maximum number of months the allowance is paid for, and what happens if you leave or change your accommodation?\n- What is the procedure for submitting the application (online vs. in person), and what is the deadline for each method?\n- What happens if the application is incomplete or the income limit is not met?\n- Is the Rs 1,500–Rs 3,000 figure a fixed amount or a range that can be adjusted, and on what basis?\n- Are there any other documents or forms required beyond the application itself?",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 4,
+    "file": "p2_missing_deadline.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "hr26ina": {
+        "is_expected": true,
+        "document_type": "Circular notice",
+        "reason": "It is issued by the Government of Karnataka Department of Social Welfare with a circular number and subject line."
+      },
+      "jx2xpi6": {
+        "document_number": "17DWD202627",
+        "date": "07/12/2026",
+        "e_governance_code": "KASWPHR117",
+        "reference_number": "8400SWBENGALURU2026",
+        "reference_date": "26/11/2026",
+        "income_limit_sc_st_i": 250000,
+        "income_limit_other": 100000,
+        "monthly_allowance_min": 1500,
+        "monthly_allowance_max": 3000,
+        "application_deadline": null,
+        "helpline_number": 18004259021,
+        "phone_number": 8362741180
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: p2_missing_deadline.pdf",
+      "startedAt": 1797929356234,
+      "endedAt": 1797929366383,
+      "entries": [
+        {
+          "block": "hr26ina",
+          "title": "Document 1",
+          "type": "document",
+          "start": 1797929356234,
+          "end": 1797929358425,
+          "status": "done",
+          "prompt": "Is this document a government scheme notice? Reply with JSON only, using exactly these keys: is_expected (true or false), document_type (what this document actually is, in a few words), reason (one short sentence).",
+          "answer": "{\n  \"is_expected\": true,\n  \"document_type\": \"Circular notice\",\n  \"reason\": \"It is issued by the Government of Karnataka Department of Social Welfare with a circular number and subject line.\"\n}",
+          "retries": 0
+        },
+        {
+          "block": "jx2xpi6",
+          "title": "Fields 1",
+          "type": "extract",
+          "start": 1797929358425,
+          "end": 1797929361268,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: document_number (a code written with no spaces; top left), date (a date written DD/MM/YYYY; top right), e_governance_code (a code written with no spaces; top left), reference_number (a code written with no spaces; reference line), reference_date (a date written DD/MM/YYYY; reference line), income_limit_sc_st_i (an amount as a plain number, with no currency sign or commas; point 1), income_limit_other (an amount as a plain number, with no currency sign or commas; point 1), monthly_allowance_min (an amount as a plain number, with no currency sign or commas; point 2), monthly_allowance_max (an amount as a plain number, with no currency sign or commas; point 2), application_deadline (a date written DD/MM/YYYY; point 4), helpline_number (a number; point 6), phone_number (a number; header). Use null for anything that is not on the page.",
+          "answer": "{\"document_number\": \"17DWD2026-27\", \"date\": \"07/12/2026\", \"e_governance_code\": \"KASWPHR117\", \"reference_number\": \"8400SWBengaluru2026\", \"reference_date\": \"26/11/2026\", \"income_limit_sc_st_i\": 250000, \"income_limit_other\": 100000, \"monthly_allowance_min\": 1500, \"monthly_allowance_max\": 3000, \"application_deadline\": null, \"helpline_number\": \"18004259021\", \"phone_number\": \"08362741180\"}",
+          "retries": 0
+        },
+        {
+          "block": "5ja6b94",
+          "title": "Question 1",
+          "type": "ask",
+          "start": 1797929361268,
+          "end": 1797929366383,
+          "status": "done",
+          "prompt": "Write a plain-language, step-by-step explainer in simple English for a citizen applying under this scheme: who can apply, what they get, what documents to keep ready, how and by when to apply, and where to ask for help. Use only what the notice states. End with a short list of anything the notice leaves vague or says 'as per norms', phrased as open questions.",
+          "answer": "**Plain‑English guide to the Post‑Matric Maintenance Allowance Scheme, 2026‑27**\n\n**Who can apply**\nYou must be a *post‑matric* student (i.e. a student who has finished school and is now in college or university) studying in Karnataka. You are eligible only if your family's income falls within the limits set by the scheme. The notice gives two income limits:\n- **Rs 2,50,000 per year** if you belong to the SC/ST or Category‑I group, or\n- **Rs 1,00,000 per year** if you belong to any other category.\nIf your family's income is above these limits, you are not eligible.\n\n**What you get**\nYou receive a maintenance allowance of **Rs 1,500 to Rs 3,000 per month**. The exact amount you get depends on the type of accommodation you have (for example, whether you live in a hostel, a rented room, or with family). The notice does not list the specific amounts for each accommodation type, so you should confirm the figure that applies to your situation.\n\n**Documents to keep ready**\nThe notice does **not** list any specific documents you must submit. So, based only on this notice, there is no document checklist to prepare. (If you need a list, you would have to ask the department, since it is not written here.)\n\n**How and by when to apply**\n- **How:** The notice does **not** describe the application process in detail. It only says that applications are invited and that the **last date for receiving applications will be notified separately by the department**. So you cannot rely on this notice to know the steps or the deadline.\n- **Where to ask for help:** Call the **toll‑free helpline 1800‑425‑9021** or the **office phone 0836‑2741180**. The notice does not say which number is for which purpose, so you should call to confirm.\n\n**Open questions (things the notice leaves vague or says \"as per norms\")**\n- What is the exact monthly maintenance allowance for each type of accommodation (hostel, rented room, family, etc.)?\n- What documents must be submitted, and in what format?\n- What are the application steps (online, offline, form, etc.)?\n- What is the actual last date for submitting applications?\n- Which helpline number is for which purpose (general help vs. specific queries)?\n- What is the procedure for verifying income and category eligibility?",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 5,
+    "file": "p3_missing_contact.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "hr26ina": {
+        "is_expected": true,
+        "document_type": "Circular notice",
+        "reason": "It is issued by the Government of Bihar's Backward Classes Welfare Directorate and invites applications for a post-matric allowance renewal."
+      },
+      "jx2xpi6": {
+        "document_number": "19BGPP202627",
+        "date": "11/12/2026",
+        "e_governance_code": "BRWBPHL118",
+        "reference_number": "5001WELFAREPATNA/2026",
+        "reference_date": "29/11/2026",
+        "income_limit_sc_st_i": 250000,
+        "income_limit_other": 100000,
+        "monthly_allowance_min": 1500,
+        "monthly_allowance_max": 3000,
+        "application_deadline": "19/01/2027",
+        "helpline_number": null,
+        "phone_number": null
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: p3_missing_contact.pdf",
+      "startedAt": 1797929366383,
+      "endedAt": 1797929377663,
+      "entries": [
+        {
+          "block": "hr26ina",
+          "title": "Document 1",
+          "type": "document",
+          "start": 1797929366383,
+          "end": 1797929369329,
+          "status": "done",
+          "prompt": "Is this document a government scheme notice? Reply with JSON only, using exactly these keys: is_expected (true or false), document_type (what this document actually is, in a few words), reason (one short sentence).",
+          "answer": "{\n  \"is_expected\": true,\n  \"document_type\": \"Circular notice\",\n  \"reason\": \"It is issued by the Government of Bihar's Backward Classes Welfare Directorate and invites applications for a post-matric allowance renewal.\"\n}",
+          "retries": 0
+        },
+        {
+          "block": "jx2xpi6",
+          "title": "Fields 1",
+          "type": "extract",
+          "start": 1797929369329,
+          "end": 1797929372127,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: document_number (a code written with no spaces; top left), date (a date written DD/MM/YYYY; top right), e_governance_code (a code written with no spaces; top left), reference_number (a code written with no spaces; reference line), reference_date (a date written DD/MM/YYYY; reference line), income_limit_sc_st_i (an amount as a plain number, with no currency sign or commas; point 1), income_limit_other (an amount as a plain number, with no currency sign or commas; point 1), monthly_allowance_min (an amount as a plain number, with no currency sign or commas; point 2), monthly_allowance_max (an amount as a plain number, with no currency sign or commas; point 2), application_deadline (a date written DD/MM/YYYY; point 4), helpline_number (a number; point 6), phone_number (a number; header). Use null for anything that is not on the page.",
+          "answer": "{\"document_number\": \"19BGPP2026-27\", \"date\": \"11/12/2026\", \"e_governance_code\": \"BRWBPHL118\", \"reference_number\": \"5001Welfare-Patna/2026\", \"reference_date\": \"29/11/2026\", \"income_limit_sc_st_i\": 250000, \"income_limit_other\": 100000, \"monthly_allowance_min\": 1500, \"monthly_allowance_max\": 3000, \"application_deadline\": \"19/01/2027\", \"helpline_number\": null, \"phone_number\": null}",
+          "retries": 0
+        },
+        {
+          "block": "5ja6b94",
+          "title": "Question 1",
+          "type": "ask",
+          "start": 1797929372127,
+          "end": 1797929377663,
+          "status": "done",
+          "prompt": "Write a plain-language, step-by-step explainer in simple English for a citizen applying under this scheme: who can apply, what they get, what documents to keep ready, how and by when to apply, and where to ask for help. Use only what the notice states. End with a short list of anything the notice leaves vague or says 'as per norms', phrased as open questions.",
+          "answer": "**Plain‑English guide to the Bihar Backward Classes Post‑Matric Allowance Renewal (2026‑27)**\n\n**Who can apply**\nYou must be a *post‑matric* (i.e. a student who has finished school and is now in college) and belong to a *backward class* in Bihar. The notice does not list every category by name, so if you are not sure whether you fall under the scheme, treat this as a question to ask the office.\n\n**What you get**\nYou are applying to *renew* (keep) the allowance you already receive. The notice gives two income limits:\n- If you are **SC/ST or Category‑I**: up to **Rs 2,50,000 per year**.\n- If you are in **any other category**: up to **Rs 1,00,000 per year**.\nOn top of that, you get a **maintenance allowance of Rs 1,500 to Rs 3,000 per month**, and the exact amount within that range depends on the *type of accommodation* you live in.\n\n**Documents to keep ready**\nThe notice does **not** give a list of required documents. It only says that a **hard copy** of your application must reach the office. So before you apply, make sure you have the application form and a hard copy of it ready.\n\n**How and by when to apply**\n- **Where:** the office named in the notice — the **Backward Classes Welfare Directorate, Patna**.\n- **How:** submit your application (a hard copy) to that office.\n- **Deadline:** the last date for receipt of the application is **19/01/2027**. So you must send it in by that date.\n\n**Where to ask for help**\nThe notice does **not** name a specific person, helpline, or contact for help. It only tells you to send your hard copy to the office above. If you need help, the only place the notice points you to is that office.\n\n---\n\n**Open questions the notice leaves vague / says \"as per norms\"**\n\n- What is the exact list of \"backward classes\" covered, and which specific categories count as SC/ST or Category‑I?\n- What documents must you submit, and what is the application form called?\n- What is the \"type of accommodation\" that decides the maintenance allowance, and how is it defined?\n- What is the procedure for submitting the application (e.g. in person, by post, or online), and is there a separate application form?\n- What happens if your income is exactly at the limit, or if you are borderline?\n- What is the process if your application is not received by the deadline?\n- Who is the right contact person or helpline for help, since the notice does not name one?",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 6,
+    "file": "p4_wrong_tender.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "hr26ina": {
+        "is_expected": true,
+        "document_type": "Tender notice",
+        "reason": "It is issued by the Government of Maharashtra Public Works Department and invites sealed tenders for a construction project."
+      },
+      "jx2xpi6": {
+        "document_number": "08EEPWD202627",
+        "date": "13/12/2026",
+        "e_governance_code": "PWDTRN120",
+        "reference_number": "117PWDNAGPUR2026",
+        "reference_date": "01/12/2026",
+        "income_limit_sc_st_i": null,
+        "income_limit_other": null,
+        "monthly_allowance_min": null,
+        "monthly_allowance_max": null,
+        "application_deadline": "08/01/2027",
+        "helpline_number": 712,
+        "phone_number": 712
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: p4_wrong_tender.pdf",
+      "startedAt": 1797929371947,
+      "endedAt": 1797929386375,
+      "entries": [
+        {
+          "block": "hr26ina",
+          "title": "Document 1",
+          "type": "document",
+          "start": 1797929371947,
+          "end": 1797929374871,
+          "status": "done",
+          "prompt": "Is this document a government scheme notice? Reply with JSON only, using exactly these keys: is_expected (true or false), document_type (what this document actually is, in a few words), reason (one short sentence).",
+          "answer": "{\n  \"is_expected\": true,\n  \"document_type\": \"Tender notice\",\n  \"reason\": \"It is issued by the Government of Maharashtra Public Works Department and invites sealed tenders for a construction project.\"\n}",
+          "retries": 0
+        },
+        {
+          "block": "jx2xpi6",
+          "title": "Fields 1",
+          "type": "extract",
+          "start": 1797929374871,
+          "end": 1797929377650,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: document_number (a code written with no spaces; top left), date (a date written DD/MM/YYYY; top right), e_governance_code (a code written with no spaces; top left), reference_number (a code written with no spaces; reference line), reference_date (a date written DD/MM/YYYY; reference line), income_limit_sc_st_i (an amount as a plain number, with no currency sign or commas; point 1), income_limit_other (an amount as a plain number, with no currency sign or commas; point 1), monthly_allowance_min (an amount as a plain number, with no currency sign or commas; point 2), monthly_allowance_max (an amount as a plain number, with no currency sign or commas; point 2), application_deadline (a date written DD/MM/YYYY; point 4), helpline_number (a number; point 6), phone_number (a number; header). Use null for anything that is not on the page.",
+          "answer": "{\"document_number\": \"08EEPWD2026-27\", \"date\": \"13/12/2026\", \"e_governance_code\": \"PWDTRN120\", \"reference_number\": \"117PWD-Nagpur2026\", \"reference_date\": \"01/12/2026\", \"income_limit_sc_st_i\": null, \"income_limit_other\": null, \"monthly_allowance_min\": null, \"monthly_allowance_max\": null, \"application_deadline\": \"08/01/2027\", \"helpline_number\": \"0712-2560114\", \"phone_number\": \"0712-2560114\"}",
+          "retries": 0
+        },
+        {
+          "block": "5ja6b94",
+          "title": "Question 1",
+          "type": "ask",
+          "start": 1797929377650,
+          "end": 1797929386375,
+          "status": "done",
+          "prompt": "Write a plain-language, step-by-step explainer in simple English for a citizen applying under this scheme: who can apply, what they get, what documents to keep ready, how and by when to apply, and where to ask for help. Use only what the notice states. End with a short list of anything the notice leaves vague or says 'as per norms', phrased as open questions.",
+          "answer": "**Plain‑English guide to applying under this scheme**\n\n**1. Who can apply**\nOnly registered **Class‑A contractors** are invited to submit a sealed tender. If you are not a registered Class‑A contractor, you cannot apply under this notice.\n\n**2. What you get**\nThe work is the **construction of a district office annex** at Nagpur, in the PWD Region. The notice does not list any extra payment or benefit beyond this construction work.\n\n**3. What documents to keep ready**\nYou must submit a **sealed tender**. In addition, **each tender must be accompanied by an earnest money deposit of Rs 50,000**, and that deposit has to be in the **prescribed form**. So before you apply, have your sealed tender ready and the Rs 50,000 deposit in the correct form.\n\n**4. How and by when to apply**\n- **How:** Submit your sealed tender.\n- **By when:** The **last date for submission is 08/01/2027** (8 January 2027). Submitting after this date is not allowed.\n\n**5. Where to ask for help**\n- **Executive Engineer's office:** phone **0712‑2560114**\n- **Accounts section:** phone **0712‑2560115**\n\n---\n\n**Open questions the notice leaves vague / says \"as per norms\"**\n\n- What exactly is meant by \"registered Class‑A contractors\" — is there a separate list or registration process I must follow?\n- What is the \"prescribed form\" for the earnest money deposit, and where do I get it?\n- What is the \"sealed tender\" and what does it contain (e.g., a price, a detailed bid, etc.)?\n- What is the \"district office annex\" — is it a specific building, a plot, or a defined scope?\n- What is the \"PWD Region\" — is it the Nagpur region, or a wider area?\n- What is the \"e‑Governance Project Code\" (PWDTRN120) and how is it used in the application?\n- What is the \"Reference: Tender Notice 117/PWD‑Nagpur/2026, dated 01/12/2026\" — is it a separate document I must also submit, or just a reference?\n- What is the \"last date for submission of tender\" — is 08/01/2027 the final day, or is there a grace period?\n- What is the \"Earnest money deposit of Rs 50,000\" — is it refundable, and under what conditions?\n- What is the \"Executive Engineer's office\" and \"Accounts section\" — are they the same office, or two different offices?\n- What is the \"Public Works Department, Regional Office, Nagpur\" — is it the same as the \"PWD Region\" mentioned in the subject line?\n- What is the \"Government of Maharashtra\" — is it the issuing authority, or just the name of the department?\n- What is the \"Tender Notice No. 08/EE‑PWD/2026‑27\" — is it a unique identifier for this tender, or a code for the project?\n- What is the \"Date: 13/12/2026\" — is it the date the notice was issued, or the date the tender is valid until?\n- What is the \"Subject: Construction of a district office annex at Nagpur, PWD Region\" — is it a description of the work, or a title for the tender?\n- What is the \"Reference: Tender Notice 117/PWD‑Nagpur/2026, dated 01/12/2026\" — is it a separate document I must also submit, or just a reference?\n- What is the \"Earnest money deposit of Rs 50,000\" — is it refundable, and under what conditions?\n- What is the \"Executive Engineer's office\" and \"Accounts section\" — are they the same office, or two different offices?\n- What is the \"Public Works Department, Regional Office, Nagpur\" — is it the same as the \"PWD Region\" mentioned in the subject line?\n- What is the \"Government of Maharashtra\" — is it the issuing authority, or just the name of the department?\n- What is the \"Tender Notice No. 08/EE‑PWD/2026‑27\" — is it a unique identifier for this tender, or a code for the project?\n- What is the \"Date: 13/12/2026\" — is it the date the notice was issued, or the date the tender is valid until?\n- What is the \"Subject: Construction of a district office annex at Nagpur, PWD Region\" — is it a description of the work, or a title for the tender?\n- What is the \"Reference: Tender Notice 117/PWD‑Nagpur/2026, dated 01/12/2026\" — is it a separate document I must also submit, or just a reference?",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 7,
+    "file": "p5_wrong_exam.pdf",
+    "status": "halted",
+    "error": "Document 1 is not a government scheme notice, so nothing was read from it.",
+    "decision": null,
+    "facts": {
+      "hr26ina": {
+        "is_expected": false,
+        "document_type": "Recruitment examination notification",
+        "reason": "It invites applications for a written recruitment exam, not a government scheme."
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: p5_wrong_exam.pdf",
+      "startedAt": 1797929377663,
+      "endedAt": 1797929379729,
+      "entries": [
+        {
+          "block": "hr26ina",
+          "title": "Document 1",
+          "type": "document",
+          "start": 1797929377664,
+          "end": 1797929379729,
+          "status": "done",
+          "prompt": "Is this document a government scheme notice? Reply with JSON only, using exactly these keys: is_expected (true or false), document_type (what this document actually is, in a few words), reason (one short sentence).",
+          "answer": "{\n  \"is_expected\": false,\n  \"document_type\": \"Recruitment examination notification\",\n  \"reason\": \"It invites applications for a written recruitment exam, not a government scheme.\"\n}",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 8,
+    "file": "p6_deadline_before_date.pdf",
+    "status": "failed",
+    "error": "Too many requests. Please slow down.",
+    "decision": null,
+    "facts": {
+      "hr26ina": {
+        "is_expected": true,
+        "document_type": "Government circular",
+        "reason": "It is issued by the Government of Rajasthan's Social Justice and Empowerment Department and invites applications for a post-matric allowance renewal."
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: p6_deadline_before_date.pdf",
+      "startedAt": 1797929379729,
+      "endedAt": 1797929382258,
+      "entries": [
+        {
+          "block": "hr26ina",
+          "title": "Document 1",
+          "type": "document",
+          "start": 1797929379729,
+          "end": 1797929381949,
+          "status": "done",
+          "prompt": "Is this document a government scheme notice? Reply with JSON only, using exactly these keys: is_expected (true or false), document_type (what this document actually is, in a few words), reason (one short sentence).",
+          "answer": "{\n  \"is_expected\": true,\n  \"document_type\": \"Government circular\",\n  \"reason\": \"It is issued by the Government of Rajasthan's Social Justice and Empowerment Department and invites applications for a post-matric allowance renewal.\"\n}",
+          "retries": 0
+        },
+        {
+          "block": "jx2xpi6",
+          "title": "Fields 1",
+          "type": "extract",
+          "start": 1797929381949,
+          "end": 1797929382258,
+          "status": "error",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: document_number (a code written with no spaces; top left), date (a date written DD/MM/YYYY; top right), e_governance_code (a code written with no spaces; top left), reference_number (a code written with no spaces; reference line), reference_date (a date written DD/MM/YYYY; reference line), income_limit_sc_st_i (an amount as a plain number, with no currency sign or commas; point 1), income_limit_other (an amount as a plain number, with no currency sign or commas; point 1), monthly_allowance_min (an amount as a plain number, with no currency sign or commas; point 2), monthly_allowance_max (an amount as a plain number, with no currency sign or commas; point 2), application_deadline (a date written DD/MM/YYYY; point 4), helpline_number (a number; point 6), phone_number (a number; header). Use null for anything that is not on the page.",
+          "answer": "",
+          "retries": 0,
+          "error": "Too many requests. Please slow down."
+        }
+      ]
+    }
+  },
+  {
+    "run": 9,
+    "file": "p7_income_above_cap.pdf",
+    "status": "failed",
+    "error": "Too many requests. Please slow down.",
+    "decision": null,
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: p7_income_above_cap.pdf",
+      "startedAt": 1797929382258,
+      "endedAt": 1797929383322,
+      "entries": [
+        {
+          "block": "hr26ina",
+          "title": "Document 1",
+          "type": "document",
+          "start": 1797929382258,
+          "end": 1797929383322,
+          "status": "error",
+          "prompt": "Is this document a government scheme notice? Reply with JSON only, using exactly these keys: is_expected (true or false), document_type (what this document actually is, in a few words), reason (one short sentence).",
+          "answer": "",
+          "retries": 0,
+          "error": "Too many requests. Please slow down."
+        }
+      ]
+    }
+  }
+]

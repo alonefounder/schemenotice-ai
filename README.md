@@ -29,8 +29,8 @@ Official scheme notices (state and central) are dense PDFs full of legalese. Peo
 
 ## Checklist (submission)
 - [x] Registered on HackerEarth (Fo persona, event bharatgen-hackathon-2026, Dec 18-28)
-- [ ] Playground workflow built and exported
-- [ ] Eval script + labelled set
-- [ ] 2-page write-up with the one real number
+- [x] Playground workflow built and exported (playground/My-workflow.json)
+- [x] Eval + labelled set: 15 docs, 87% field accuracy (eval/README.md)
+- [x] 2-page write-up with the one real number (docs/SUBMISSION.md)
 - [ ] <=3 min demo video
 - [ ] Submit on HackerEarth dashboard before Dec 28

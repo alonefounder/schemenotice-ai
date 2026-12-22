@@ -1,0 +1,110 @@
+{
+  "id": "yw0wylm",
+  "name": "My workflow",
+  "blocks": [
+    {
+      "id": "hr26ina",
+      "title": "Document 1",
+      "after": [],
+      "type": "document",
+      "expected": "government scheme notice",
+      "verify": true,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": "notice_vidyasiri_renewal.pdf"
+    },
+    {
+      "id": "jx2xpi6",
+      "title": "Fields 1",
+      "after": [
+        "hr26ina"
+      ],
+      "type": "extract",
+      "doc": "hr26ina",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "document_number",
+          "kind": "code",
+          "hint": "top left"
+        },
+        {
+          "key": "date",
+          "kind": "date",
+          "hint": "top right"
+        },
+        {
+          "key": "e_governance_code",
+          "kind": "code",
+          "hint": "top left"
+        },
+        {
+          "key": "reference_number",
+          "kind": "code",
+          "hint": "reference line"
+        },
+        {
+          "key": "reference_date",
+          "kind": "date",
+          "hint": "reference line"
+        },
+        {
+          "key": "income_limit_sc_st_i",
+          "kind": "money",
+          "hint": "point 1"
+        },
+        {
+          "key": "income_limit_other",
+          "kind": "money",
+          "hint": "point 1"
+        },
+        {
+          "key": "monthly_allowance_min",
+          "kind": "money",
+          "hint": "point 2"
+        },
+        {
+          "key": "monthly_allowance_max",
+          "kind": "money",
+          "hint": "point 2"
+        },
+        {
+          "key": "application_deadline",
+          "kind": "date",
+          "hint": "point 4"
+        },
+        {
+          "key": "helpline_number",
+          "kind": "num",
+          "hint": "point 6"
+        },
+        {
+          "key": "phone_number",
+          "kind": "num",
+          "hint": "header"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "5ja6b94",
+      "title": "Question 1",
+      "after": [
+        "jx2xpi6"
+      ],
+      "type": "ask",
+      "doc": "hr26ina",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "prompt": "Write a plain-language, step-by-step explainer in simple English for a citizen applying under this scheme: who can apply, what they get, what documents to keep ready, how and by when to apply, and where to ask for help. Use only what the notice states. End with a short list of anything the notice leaves vague or says 'as per norms', phrased as open questions.",
+      "useEarlier": false,
+      "when": null
+    }
+  ],
+  "version": 2
+}

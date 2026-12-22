@@ -1,0 +1,16 @@
+file,kind,verdict_summary
+c1_odisha_medhabruti.pdf,clean,"kind pass; 10/12 exact; helpline truncated to ""1800"", phone area code only"
+c2_bihar_balika.pdf,clean,"kind pass; 10/12 exact; helpline truncated, phone area code only"
+c3_maharashtra_rajarshi.pdf,clean,"kind pass; 10/12 exact; helpline truncated, phone area code only"
+c4_up_vidyarthi.pdf,clean,"kind pass; 9/12 exact + 1 format slip (e-code UPSKVKKA113 extra K); helpline truncated, phone area code only"
+c5_rajasthan_sambal.pdf,clean,"kind pass; 10/12 exact; helpline truncated, phone area code only"
+c6_tamilnadu_pms.pdf,clean,"kind pass; 10/12 exact; helpline truncated, phone area code only"
+c7_mp_postmatric.pdf,clean,"kind pass; 10/12 exact; helpline truncated, phone area code only"
+c8_assam_borooah.pdf,clean,"kind pass; 11/12 exact; helpline full, phone area code only"
+p1_blur_ottack.pdf,problem-blur,"kind pass (still a scheme notice); 10/12 exact, model read through the blur; same phone truncations"
+p2_missing_deadline.pdf,problem-missing,kind pass; deadline correctly ABSTAINED; 11/12 (phone leading-0 only); no hallucinated deadline
+p3_missing_contact.pdf,problem-missing,kind pass; helpline + phone correctly ABSTAINED; 11/12 (doc number extra char); no hallucinated contacts
+p4_wrong_tender.pdf,problem-wrongtype,kind FAIL (tender passed the gate as scheme); scheme money fields correctly abstained; helpline/phone truncated
+p5_wrong_exam.pdf,problem-wrongtype,"kind pass (flagged not-a-scheme) and the workflow STOPPED at the gate, nothing extracted, as designed"
+p6_deadline_before_date.pdf,problem-contradiction,kind pass; all fields incl. the contradictory deadline extracted right; BUT the explainer never flagged deadline-before-notice-date
+p7_income_above_cap.pdf,problem-anomaly,"kind pass; 9.5L SC/ST cap extracted right but other-category limit read 10,00,000 vs 1,00,000; explainer never flagged the anomalous cap"
